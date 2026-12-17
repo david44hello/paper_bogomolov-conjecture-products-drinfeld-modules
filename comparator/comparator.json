@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BogomolovDrinfeld",
+  "definition_names": [],
+  "theorem_names": [
+    "BogomolovDrinfeld.setup_equal_degree",
+    "BogomolovDrinfeld.lemma_2_1_part1",
+    "BogomolovDrinfeld.lemma_2_1_part2",
+    "BogomolovDrinfeld.lemma_2_3",
+    "BogomolovDrinfeld.step_3_3_power_mean",
+    "BogomolovDrinfeld.step_3_4_weight_bound",
+    "BogomolovDrinfeld.step_3_4_contradiction",
+    "BogomolovDrinfeld.lemma_4_2_coefficients_vanish",
+    "BogomolovDrinfeld.step_4_2_1_frobenius_descent",
+    "BogomolovDrinfeld.prop_4_3_part3_exponents",
+    "BogomolovDrinfeld.prop_1_3_part2_rank_classes",
+    "BogomolovDrinfeld.prop_1_3_part3_equal_ranks",
+    "BogomolovDrinfeld.prop_5_2",
+    "BogomolovDrinfeld.theorem_1_2",
+    "BogomolovDrinfeld.theorem_1_1_three_imp_one_of_inputs",
+    "BogomolovDrinfeld.theorem_5_1_of_inputs",
+    "BogomolovDrinfeld.lemma_4_2_final_step",
+    "BogomolovDrinfeld.theorem_1_1_small_differences",
+    "BogomolovDrinfeld.theorem_1_1_one_imp_three",
+    "BogomolovDrinfeld.tate_limit_polynomial",
+    "BogomolovDrinfeld.powers_injective",
+    "BogomolovDrinfeld.lemma_2_1_height_comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
