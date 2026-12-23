@@ -1,0 +1,638 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem,xurl}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={A Bogomolov Theorem for Products of Drinfeld Modules of Arbitrary Ranks},
+  pdfauthor={Dave Goel}
+}
+
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\newtheorem*{stmtplain}{\stmtname}
+\newenvironment{stmt}[2]{\renewcommand{\stmtname}{#1}\begin{stmtplain}[#2]}{\end{stmtplain}}
+
+\title[Bogomolov for products of Drinfeld modules]{A Bogomolov Theorem for Products of Drinfeld Modules of Arbitrary Ranks}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G09; Secondary 11G50, 37P30, 37P50}
+\keywords{Drinfeld modules, Bogomolov conjecture, Manin--Mumford conjecture, canonical heights, equidistribution, Berkovich spaces, global function fields}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25361585}{December 17, 2026, 23:12 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TVDIF.BNZUX}{mathpreprints.org/TVDIF.BNZUX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $A$ be the ring of functions on a smooth projective geometrically integral curve over $\mathbb{F}_q$ that are regular away from a fixed closed point $\infty$, let $K$ be a finite extension of $\operatorname{Frac}(A)$, and let $\Phi = (\phi_1, \dots, \phi_g)$ be a finite product of Drinfeld $A$-modules over $K$ (of generic characteristic) of arbitrary, possibly unequal, ranks $r_1, \dots, r_g$, acting on $\mathbb{G}_a^g$ and equipped with the sum $\hat{h}$ of the canonical heights of Denis. We prove that an irreducible closed subvariety $X \subset \mathbb{G}_a^g$ over $\overline{K}$ contains a Zariski-dense sequence of points $P_n$ with $\hat{h}(P_n) \to 0$ if and only if $X = \zeta + H$, where $\zeta$ is a torsion point of $\Phi$ and $H$ is a reduced connected algebraic subgroup in which the $\Phi$-torsion points are Zariski-dense. This is an analogue of the Bogomolov conjecture for arbitrary finite products of Drinfeld modules; earlier work of Bosser and Scanlon covers powers of a single Drinfeld module and, by isogeny, products of pairwise isogenous ones. For unequal ranks, $H$ need not be a $\Phi$-submodule, as an example of Denis, worked out by Demangos, shows. We characterize these subgroups as follows. For a nonconstant $t \in A$, let $S = (\phi_{1,t^{c_1}}, \dots, \phi_{g,t^{c_g}})$ with $c_i = \operatorname{lcm}(r_1, \dots, r_g)/r_i$, so that all components of $S$ are additive polynomials of the same degree (the equal-degree action of Bosser). The subgroups $H$ are exactly the reduced connected algebraic subgroups with $S(H) = H$; this class does not depend on $t$, and each such $H$ splits as a product along the classes of coordinates whose ranks have the same prime-to-$p$ part, where $p$ is the characteristic of $\mathbb{F}_q$. When all ranks are equal, they are exactly the reduced connected algebraic $\Phi$-submodules. As consequences, we obtain a Manin--Mumford theorem for arbitrary finite products of Drinfeld modules (the Zariski closure of the torsion points on a closed subvariety $X$ is a finite union of torsion translates $\zeta + H$ as above) and a positive lower bound for $\hat{h}$ on the complement in $X$ of the union of all such translates contained in $X$, which is a finite union.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/TVDIF.BNZUX}{mathpreprints.org/TVDIF.BNZUX} and \href{https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 23:12 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25361585}{doi:10.5281/zenodo.25361585} (latest \href{https://doi.org/10.5281/zenodo.25361584}{25361584}) \textperiodcentered{} \href{https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/v1}{GitHub v1}
+\item \textbf{2026-12-18, 00:30 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25362487}{doi:10.5281/zenodo.25362487} \textperiodcentered{} \href{https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.03663}{Hexagon 2612.03663}
+\item \textbf{2026-12-23, 02:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25453247}{doi:10.5281/zenodo.25453247} \textperiodcentered{} \href{https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 12 of 22 checked statements are proved unconditionally (Lemma~2.1(1) for the polynomial maps and supporting algebraic steps), and 10 (Theorem~5.1, Proposition~5.2, the forward implication of Theorem~1.1, and Theorem~1.2) are proved conditionally as abstract deductions from explicit hypotheses (Northcott's theorem, Zariski-topology, Noetherianity, and countability facts, facts about heights and algebraic groups, the paper's Siu-derived domination estimate from Section~4.1, Theorems~3.1 and~4.1, Theorem~1.1, and torsion density) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms); their geometric specialization is not formalized. Theorems~1.1, 1.2, 3.1, and~4.1 themselves are not formalized in Lean as stated.}
+\setcounter{footnote}{2}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction and Main Results}
+
+Let \(\mathcal{C}\) be a smooth projective geometrically integral curve over a finite field \(\mathbb{F}_q\) of characteristic \(p > 0\), let \(\infty \in \mathcal{C}\) be a closed point, and let \(A := H^0(\mathcal{C} \setminus \{\infty\}, \mathcal{O}_{\mathcal{C}})\) be the Dedekind ring of functions regular away from \(\infty\), with fraction field \(F := \operatorname{Frac}(A)\). Let \(K / F\) be a finite field extension, so that \(K\) is a global function field of generic characteristic over \(A\) (that is, the structure homomorphism \(\iota : A \hookrightarrow K\) is injective). Fix an algebraic closure \(\overline{K}\) of \(K\).
+
+For \(i = 1, \dots, g\), let \(\phi_i : A \to K[\tau_q]\) be a Drinfeld \(A\)-module of arbitrary rank \(r_i \ge 1\) defined over \(K\), where \(\tau_q(x) = x^q\) denotes the \(q\)-power Frobenius endomorphism of \(\mathbb{G}_a\) (and throughout the paper \(\tau_p(x) = x^p\) denotes the \(p\)-power Frobenius endomorphism). The product \(\Phi := (\phi_1, \dots, \phi_g)\) acts on the commutative algebraic group \(G := \mathbb{G}_a^g\) over \(K\). Its torsion subgroup is
+\[\Phi[\mathrm{tors}] := \prod_{i=1}^g \phi_i[\mathrm{tors}] \subset G(\overline{K}), \qquad \phi_i[\mathrm{tors}] := \bigcup_{a \in A \setminus \{0\}} \ker(\phi_{i, a}).\]
+For each \(i\), let \(\hat{h}_{\phi_i} : \overline{K} \to \mathbb{R}_{\ge 0}\) denote the canonical height of Denis \cite{Denis1992a} (normalized with base-\(q_K\) logarithms relative to \(K\) as in Section 2, differing from \cite{Denis1992a} only by a positive constant scalar factor). By Northcott's theorem over the global function field \(K\), \(\hat{h}_{\phi_i}\) vanishes precisely on \(\phi_i[\mathrm{tors}]\) and satisfies \(\hat{h}_{\phi_i}(\phi_{i, a}(x)) = q^{r_i \deg(a)} \hat{h}_{\phi_i}(x)\) for every \(a \in A \setminus \{0\}\), where \(\deg(a) := \dim_{\mathbb{F}_q}(A / aA)\).
+
+To treat arbitrary (possibly unequal) ranks \(r_1, \dots, r_g \ge 1\) within a single polarized dynamical system, following the equal-degree modified action \([a](x_1, \dots, x_g) = (\phi_{1, a^{c_1}}(x_1), \dots, \phi_{g, a^{c_g}}(x_g))\) on \((\mathbb{P}^1)^g\) introduced by Bosser \cite[\S{}5, pp. 338--339]{Bosser2002}, fix any nonconstant element \(t \in A \setminus \mathbb{F}_q\), and set
+\[d_i := r_i \deg(t) \ge 1, \qquad D := \operatorname{lcm}(d_1, \dots, d_g), \qquad c_i := \frac{D}{d_i} \in \mathbb{Z}_{\ge 1}.\]
+Define the coordinatewise additive endomorphism
+\[S := (S_1, \dots, S_g) : G \longrightarrow G, \qquad S_i := \phi_{i, t^{c_i}} = (\phi_{i, t})^{\circ c_i}.\]
+Each \(S_i \in K[\tau_q]\) is a separable additive polynomial of degree \(q^{c_i d_i} = q^D \ge q \ge 2\) with linear term \(\iota(t)^{c_i} x\) and nonzero leading coefficient. The canonical height on \(G(\overline{K})\) associated to \(S\) is
+\[\hat{h}_S(x_1, \dots, x_g) := \sum_{i=1}^g \hat{h}_{\phi_i}(x_i),\]
+which is independent of the choice of \(t\) and satisfies \(\hat{h}_S(S(P)) = q^D \hat{h}_S(P)\) and \(\hat{h}_S(P) = 0 \iff P \in \Phi[\mathrm{tors}]\).
+
+We call a reduced connected algebraic subgroup \(H \subset G_{\overline{K}}\) \emph{\(S\)-stable} if \(S(H) = H\) (equivalently, \(S(H) \subset H\), since \(S\) has finite kernel). Throughout the paper, all algebraic subgroups \(H \subset G_{\overline{K}}\) are understood to be reduced (hence smooth over the algebraically closed field \(\overline{K}\)). As first illustrated by Demangos \cite[Proposition 2.12]{Demangos2016} (following an example suggested by Denis for \(p = 2\), \(r_1 = 2\), \(r_2 = 1\), and \(H = \{y = x^2\}\)), when the ranks \(r_i\) are unequal, a reduced connected algebraic subgroup with Zariski-dense \(\Phi\)-torsion need not be stable under \(\Phi_{t^j}\) for any single \(j \ge 1\): for instance, if \(A = \mathbb{F}_p[T]\), \(\phi_{2, T}(y) = Ty + y^p\) (rank \(1\)), \(K = \mathbb{F}_p(T^{1/p})\), and \(\phi_{1, T}(x) = (\phi_{2, T^p}(x^p))^{1/p}\) (rank \(p\)), then \(H = \{ y = x^p \} \subset \mathbb{G}_a^2\) contains a Zariski-dense set of \(\Phi\)-torsion points yet is not stable under \((\phi_{1, T^j}, \phi_{2, T^j})\) for any \(j \ge 1\). Thus the naive sub-\(A\)-module conclusion fails for unequal ranks, and Demangos's proposed formulation of the Manin--Mumford conjecture for \(T\)-modules \cite[Conjectures 2.17--2.18]{Demangos2016} was restricted to \(T\)-modules for which some iterate \(\Phi(T^i)\) has an invertible leading coefficient matrix (which forces equal ranks). Using the unequal-exponent polarization \(S = (\phi_{1, t^{c_1}}, \dots, \phi_{g, t^{c_g}})\) absorbs unequal ranks automatically (in the example above, \(D = p\), \(S_1 = \phi_{1, T}\), \(S_2 = \phi_{2, T^p}\), and \(S(H) = H\)), yielding the exact geometric condition for arbitrary products of Drinfeld modules.
+
+In analogy with the classical Bogomolov conjecture for abelian varieties proved by Ullmo \cite{Ullmo1998} and Zhang \cite{Zhang1998}, Denis \cite{Denis1992b} formulated function-field analogues of the Manin--Mumford and Mordell--Lang conjectures for Drinfeld modules and their products. Vincent Bosser proved the Bogomolov theorem for powers \(\phi^g\) of a single Drinfeld module of generic characteristic in his 2000 PhD thesis \cite{Bosser2000} (combining diophantine approximation and normalized heights with Scanlon's Manin--Mumford theorem), and in \cite{Bosser2002} developed the normalized-height theory for subvarieties of products of Drinfeld modules using the equal-degree action of \cite[\S{}5, pp. 338--339]{Bosser2002}, proving in \cite[Theorem 8.1]{Bosser2002} a normalized-height Bogomolov theorem for products of pairwise-isogenous equal-rank Drinfeld modules conditional on the Lang--Manin--Mumford conjecture (Bosser notes that Scanlon had announced a proof; via isogenies, \cite{Scanlon2002} makes this case effectively unconditional). Scanlon \cite{Scanlon2002} proved the Manin--Mumford conjecture for powers \(\phi^g\) of a single Drinfeld module via model theory (and sketched in \cite[Remark 19]{Scanlon2002} an extension to subquotients of products). Ghioca \cite[Theorem 2.7]{Ghioca2006} established one-dimensional equidistribution for distinct torsion points in \(K^{\mathrm{sep}}\) of a Drinfeld \(\mathbb{F}_q[t]\)-module \(\phi\) of generic characteristic and modular transcendence degree at least \(2\), defined over a finitely generated extension \(K\) of \(\mathbb{F}_q\), with \(\operatorname{End}_{K^{\mathrm{sep}}}(\phi) = \mathbb{F}_q[t]\), and showed in \cite[\S{}4, Theorems 4.6 and 4.9]{Ghioca2006} that higher-dimensional equidistribution conjectures for \(\phi^g\) imply Manin--Mumford and Bosser's Bogomolov theorem for \(\phi^g\); in \cite{Ghioca2009}, Ghioca also proved a Bogomolov-type theorem for Drinfeld modules defined over finite fields (equivalently, \(\mathbb{G}_a^n\) over \(\overline{\mathbb{F}_p(t)}\) with the Weil height). In characteristic zero, dynamical analogues of the Manin--Mumford and Bogomolov conjectures for lines under polynomial actions and for split endomorphisms of \((\mathbb{P}^1)^n\) were proved by Ghioca--Tucker \cite{GhiocaTucker2010} and Ghioca--Nguyen--Ye \cite{GhiocaNguyenYe2018}; \cite{GhiocaNguyenYe2019}.
+
+While the equal-power case \(\phi^g\) was settled by Bosser \cite{Bosser2000} (relying on \cite{Scanlon2002}) and the pairwise-isogenous equal-rank case was treated in \cite[Theorem 8.1]{Bosser2002} (conditionally on Lang--Manin--Mumford, which \cite{Scanlon2002} supplies for this case via isogenies), the unconditional Bogomolov problem for \emph{arbitrary products} \(\Phi = (\phi_1, \dots, \phi_g)\) of Drinfeld modules---allowing non-isogenous factors and arbitrary unequal ranks \(r_1, \dots, r_g \ge 1\)---together with the exact structural description of special subvarieties in the unequal-rank setting remained open. Our main theorem proves analogues of the Bogomolov and Manin--Mumford conjectures unconditionally for arbitrary products of Drinfeld modules of arbitrary ranks over global function fields, in the form in which the special subgroups are the \(S\)-stable ones (equivalently, those with Zariski-dense \(\Phi\)-torsion) rather than the \(\Phi\)-submodules, establishes a complete structural characterization and rank-class splitting of \(S\)-stable connected algebraic subgroups (Proposition 1.3), and provides a new self-contained equidistribution, Siu-inequality, and formal-logarithm proof (implementing and extending the equidistribution strategy of \cite[\S{}4]{Ghioca2006} without relying on \cite{Bosser2000} or \cite{Scanlon2002}). For Manin--Mumford, the case of products of equal-rank Drinfeld modules was sketched in \cite[Remark 19]{Scanlon2002}; read literally, the conclusion of that remark (a translate of an algebraic \(A\)-submodule) fails for unequal ranks by \cite[Proposition 2.12]{Demangos2016}, which is the clearest motivation for the polarization \(S\). Our setting is a global function field: Northcott's theorem over a finite constant field is used essentially (in Lemma 4.2, Theorem 5.1, and Proposition 5.2), whereas \cite{Bosser2000} and \cite{Scanlon2002} work over more general fields of generic characteristic, so our results do not strictly contain theirs.
+
+\begin{stmt}{Theorem 1.1}{Bogomolov Theorem for Arbitrary Products of Drinfeld Modules}
+\textit{Let \(A, K, \Phi = (\phi_1, \dots, \phi_g)\), and \(S\) be as above, with arbitrary ranks \(r_1, \dots, r_g \ge 1\). Let \(X \subset G_{\overline{K}} = \mathbb{G}_{a, \overline{K}}^g\) be an irreducible closed subvariety. The following three statements are equivalent:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textit{\(X\) contains a Zariski-dense sequence of points \(P_n \in X(\overline{K})\) with \(\lim_{n \to \infty} \hat{h}_S(P_n) = 0\).}
+\item
+  \textit{The essential minimum of \(\hat{h}_S\) on \(X\) vanishes:}
+  \[\hat{\mu}^{\mathrm{ess}}_S(X) := \sup_{\substack{Z \subsetneq X \\ Z\text{ closed}}} \inf_{P \in (X \setminus Z)(\overline{K})} \hat{h}_S(P) = 0.\]
+\item
+  \textit{\(X = \zeta + H\) for a torsion point \(\zeta \in \Phi[\mathrm{tors}]\) and a reduced connected \(S\)-stable algebraic subgroup \(H \subset G_{\overline{K}}\) (allowing \(H = \{0\}\) when \(\dim X = 0\)).}
+\end{enumerate}
+\end{stmt}
+
+From Theorem 1.1 we deduce the Bogomolov height gap and the full unequal-rank Manin--Mumford theorem.
+
+\begin{stmt}{Theorem 1.2}{Bogomolov Height Gap and Unequal-Rank Manin--Mumford}
+\textit{Let \(X \subset G_{\overline{K}} = \mathbb{G}_{a, \overline{K}}^g\) be any closed subvariety.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textit{(Manin--Mumford for arbitrary products) The Zariski closure of \(X(\overline{K}) \cap \Phi[\mathrm{tors}]\) in \(X\) is a finite union of torsion translates \(\zeta_1 + H_1, \dots, \zeta_s + H_s\) of reduced connected \(S\)-stable algebraic subgroups \(H_j \subset G_{\overline{K}}\) contained in \(X\).}
+\item
+  \textit{(Bogomolov height gap) Let \(X^*_{\mathrm{st}} \subset X\) denote the union of all torsion translates \(\zeta + H \subset X\) of reduced connected \(S\)-stable algebraic subgroups \(H \subset G_{\overline{K}}\) (including \(0\)-dimensional torsion points, where \(H = \{0\}\)), and let \(X^\circ_{\mathrm{st}} \subset X\) denote the union of all positive-dimensional such translates. Then both \(X^*_{\mathrm{st}}\) and \(X^\circ_{\mathrm{st}}\) are finite unions of such translates (hence Zariski-closed in \(X\)), there exists \(\varepsilon = \varepsilon(X) > 0\) such that (with the convention \(\inf \emptyset = +\infty\) when \(X^*_{\mathrm{st}} = X\))}
+  \[\inf_{P \in (X \setminus X^*_{\mathrm{st}})(\overline{K})} \hat{h}_S(P) \ge \varepsilon > 0,\]
+  \textit{and \(\{ P \in (X \setminus X^\circ_{\mathrm{st}})(\overline{K}) : \hat{h}_S(P) < \varepsilon \}\) is finite and consists solely of the finitely many isolated torsion points of \(X \setminus X^\circ_{\mathrm{st}}\).}
+\end{enumerate}
+\end{stmt}
+
+\begin{stmt}{Proposition 1.3}{Structure of \(S\)-Stable Connected Subgroups and Independence of \(t\)}
+\textit{Let \(H \subset G_{\overline{K}}\) be a reduced connected algebraic subgroup.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textit{\(H\) is \(S\)-stable if and only if \(H(\overline{K}) \cap \Phi[\mathrm{tors}]\) is Zariski-dense in \(H\). In particular, the class of reduced connected \(S\)-stable algebraic subgroups is independent of the choice of nonconstant element \(t \in A \setminus \mathbb{F}_q\).}
+\item
+  \textit{(Rank-class splitting and twisted \(A\)-stability) Partition \(\{1, \dots, g\} = \bigsqcup_\alpha \mathcal{I}_\alpha\) into equivalence classes under the relation \(r_i / r_j \in p^{\mathbb{Z}}\) (coordinates whose ranks share the same prime-to-\(p\) part). Every reduced connected \(S\)-stable algebraic subgroup \(H \subset G_{\overline{K}}\) splits as a direct product \(H = \prod_\alpha H_\alpha\) with \(H_\alpha \subset \prod_{i \in \mathcal{I}_\alpha} \mathbb{G}_a\). Moreover, for any choice of dominant coordinate projection \(\pi_I : H \twoheadrightarrow \mathbb{G}_a^m\) (Section 4.3), every defining two-variable additive curve \(C_{j, i}\) of \(H\) with Frobenius exponents \(e_1, e_2\) and \(e = \max(e_1, e_2)\) satisfies \(r_i p^{e - e_1} = r_j p^{e - e_2}\) and is stable under \((\phi_{i, a^{p^{e - e_1}}}, \phi_{j, a^{p^{e - e_2}}})\) for all \(a \in A \setminus \{0\}\).}
+\item
+  \textit{(Unconditional equal-rank characterization) If all ranks are equal (\(r_1 = \dots = r_g\)), then \(H\) is \(S\)-stable if and only if \(H\) is a reduced connected algebraic \(\Phi\)-submodule, i.e., \(\Phi_a(H) = H\) for every \(a \in A \setminus \{0\}\).}
+\end{enumerate}
+\end{stmt}
+
+\subsection*{Strategy of the Proof}
+\addcontentsline{toc}{subsection}{Strategy of the Proof}
+
+Our proof builds on the equidistribution theorem over global function fields \cite{Gubler2008}; \cite{Faber2009}, Zhang's inequality \cite{Zhang1995}; \cite{Gubler2008}, Siu's geometric inequality \cite{Lazarsfeld2004}, and standard analytic and algebraic properties of Drinfeld modules \cite{Drinfeld1974}; \cite{Denis1992a}; \cite{Goss1996}, combining them into three self-contained parts:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Section 2 (Polarized Adelic Geometry and Type-1 Filled Julia Groups):} Embedding \(G \hookrightarrow (\mathbb{P}^1)^g\) with the ample semipositive canonical adelic line bundle \(\overline{\mathcal{L}}\) satisfying \(\overline{S}^* \overline{\mathcal{L}} \cong \overline{\mathcal{L}}^{\otimes q^D}\), we prove at a place \(v \mid \infty\) of \(K\) that the Berkovich filled Julia set \(\mathcal{K}_{S_i, v}^{\mathrm{an}}\) consists solely of Type-1 points and equals the compact abelian group \(\mathcal{K}_{S_i, v} = e_i(V_i) \cong V_i / \Lambda_i\). Using translation invariance of \(\hat{\lambda}_{S_i, v}\) by \(\mathcal{K}_{S_i, v}\), we identify its Chambert-Loir measure \(\mu_{S_i, v}\) as normalized Haar measure with exact ball volume \(\asymp q^{-d_i L}\). We deduce that \(\operatorname{supp}(\mu_{\overline{X}, v}) \subset X(\mathbb{C}_v) \cap \mathcal{K}_v\) and use Fubini's theorem to prove that \(\mu_{\overline{X}, v}\) assigns mass zero to proper Zariski-closed subsets of \(X\).
+\item
+  \textbf{Section 3 (Part 1: Nonlinear Exclusion \(\implies X = x_0 + H\)):} Following the difference-map strategy of Zhang \cite{Zhang1998} and the degenerate-place measure-dimension comparison of Gubler \cite{Gubler2007} (with our compact Type-1 filled Julia group \(\mathcal{K}_v\) playing the role of Gubler's tropical skeleton), if \(d := \dim \operatorname{Stab}_G(X)_{\mathrm{red}}^\circ < m = \dim X\), we form \(\alpha_N : X^N \to Y_N \subset G^{N-1}\) with \(\dim Y_N = Nm - d > (N-1)m\). A continuous height cutoff gives \((\alpha_N)_* \mu_{\overline{X}, v}^{\otimes N} = \mu_{\overline{Y}_N, v}\). A separating coordinate projection \(\pi_I : X \twoheadrightarrow \mathbb{G}_a^m\) and the non-archimedean Implicit Function Theorem produce a local bi-Lipschitz cover of a compact subset \(E \subset X(\mathbb{C}_v) \cap \mathcal{K}_v\) of mass \(\ge 1/2\), giving a Jensen lower bound \(\mu_{\overline{Y}_N, v}(B(0, C_{\mathrm{Lip}} |t|_v^{-L})^{g(N-1)}) \ge c \, q^{-(N-1)w(I)L}\). Extending \(\{1, \dots, N-1\} \times I\) by Steinitz exchange to a transcendence basis \(J\) of \(\overline{K}(Y_N)\) yields an upper bound \(C_2 \, q^{-w(J)L}\) with \(w(J) \ge (N-1)w(I) + 1\), a contradiction as \(L \to \infty\). Thus \(X = x_0 + H\).
+\item
+  \textbf{Section 4 (Part 2: Subgroup Stability \(\implies S(H) = H\)):} In contrast to characteristic-zero split dynamics \cite{GhiocaNguyenYe2018}; \cite{GhiocaNguyenYe2019}, where Ritt polynomial rigidity and Hodge-index theorems are used, our positive-characteristic argument relies on two new steps. First, for a finite surjective coordinate projection \(\pi_I : H \twoheadrightarrow \mathbb{G}_a^m\), we establish the vanishing of all mixed arithmetic intersections of \(\overline{\mathcal{L}}_2 = \pi_I^* \overline{\mathcal{L}}_I\) and \(\overline{\mathcal{M}} = \overline{\mathcal{L}}|_{\overline{H}} \otimes \overline{\mathcal{L}}_2^{-1}\), apply Siu's geometric inequality on nef Tate models over the base curve \(B\) (the function-field counterpart of \cite{Yuan2008}), and combine this with group translation in \(H\) to deduce \(\pi_I^{-1}(\Phi_I[\mathrm{tors}]) \subset \Phi[\mathrm{tors}]\). Second, reducing to two-variable connected additive curves \(C_{j, i} \subset \mathbb{G}_a^2\), we apply Frobenius descent to the subring \(R = A^{p^e}\) to obtain separable additive polynomials \(P_0, Q_0\) and Drinfeld \(R\)-modules \(\widetilde{\phi}_1, \widetilde{\phi}_2\), and compare their formal Drinfeld logarithms at a \textbf{single good finite place \(\mathfrak{q}\)} (the only local analysis at a finite place in the entire paper) via the Weierstrass Preparation Theorem to prove \(\log_{\widetilde{\phi}_2} \circ (P_0^{-1} \circ Q_0) = \gamma_0 \log_{\widetilde{\phi}_1}\). This yields \((\widetilde{\phi}_{1, a}, \widetilde{\phi}_{2, a})\)-stability for all \(a \in R\), equal twisted ranks \(\tilde{r}_1 = \tilde{r}_2\), the rank-class splitting of Proposition 1.3, and \(S(H) = H\).
+\item
+  \textbf{Section 5 (Part 3: Torsion Translate and Completion):} On the quotient \(\rho : G \twoheadrightarrow G / H \cong \mathbb{G}_a^{g-m}\), the induced endomorphism \(\widehat{S}\) gives uniformly bounded Weil height along \(\{ \widehat{S}^k(\rho(x_0)) \}_{k \ge 0} \subset (G/H)(K)\), so Northcott's theorem yields \((S^a - S^b)(x_0) \in H\) and surjectivity of \(S^a - S^b\) on \(H\) gives \(x_0 \in \Phi[\mathrm{tors}] + H\). A Snake-Lemma and Northcott argument proves conversely that every connected \(S\)-stable subgroup has Zariski-dense \(\Phi\)-torsion, completing Theorem 1.1, Proposition 1.3, and Theorem 1.2.
+\end{itemize}
+
+\section{Polarized Adelic Metrics, Filled Julia Groups, and Equidistribution}
+
+Let \(B\) be the smooth projective geometrically integral curve over a finite field \(\mathbb{F}_{q_K}\) whose function field is \(K = \mathbb{F}_{q_K}(B)\), and let \(M_K\) denote the set of places (closed points) of \(B\). For each place \(v \in M_K\), let \(K_v\) be the completion of \(K\) at \(v\), let \(\mathbb{C}_v\) be the completion of an algebraic closure of \(K_v\), and normalize the non-archimedean absolute value \(|\cdot|_v\) on \(\mathbb{C}_v\) so that \(|x|_v := q_K^{-\deg(v) \operatorname{ord}_v(x)}\) for \(x \in K^\times\), where \(\deg(v) = [k(v) : \mathbb{F}_{q_K}]\). Throughout the paper, all Berkovich analytifications \(Y_v^{\mathrm{an}}\) of algebraic varieties \(Y\) over \(K\) (or \(\overline{K}\)) are taken over the algebraically closed complete non-archimedean field \(\mathbb{C}_v\). Whenever we replace \(K\) by a finite extension, heights normalized relative to \(K\) change by a positive constant factor; this is harmless, since all our statements concern heights that vanish, tend to zero, or are bounded below by a positive constant.
+
+To match geometric intersection degrees on models over \(B\) with heights without extraneous logarithmic scaling factors, we use base-\(q_K\) logarithms \(\log_{q_K}(u) := (\log u) / (\log q_K)\) and \(\log_{q_K}^+(u) := \max(0, \log_{q_K} u)\) throughout. With this convention, the product formula \(\sum_{v \in M_K} \log_{q_K} |x|_v = 0\) holds for \(x \in K^\times\). For any finite extension \(K' / K\) and any place \(w \in M_{K'}\) lying over \(v \in M_K\), let \(|\cdot|_{w, \mathrm{ext}}\) be the unique extension of \(|\cdot|_v\) to \(K'_w \hookrightarrow \mathbb{C}_v\) and put \(n_w := [K'_w : K_v]\) (so \(\sum_{w \mid v} n_w = [K' : K]\)). The logarithmic Weil height of \(x \in K'\) is
+\[h_{\mathrm{Weil}}(x) := \frac{1}{[K' : K]} \sum_{v \in M_K} \sum_{w \mid v} n_w \log_{q_K}^+ |x|_{w, \mathrm{ext}},\]
+and for \(P = (x_1, \dots, x_g) \in G(\overline{K})\) we set \(h_{\mathrm{Weil}}(P) := \sum_{i=1}^g h_{\mathrm{Weil}}(x_i)\).
+
+\subsection{Polarized Endomorphism and Ultrametric Local Heights}
+
+Each \(S_i = \phi_{i, t^{c_i}} \in K[\tau_q]\) has the form
+\[S_i(x) = t^{c_i} x + \sum_{k=1}^{D} a_{i, k} x^{q^k}, \qquad a_{i, k} \in K,\quad a_{i, D} \in K^\times,\]
+of degree \(q^D \ge 2\). Viewing \(G = \mathbb{G}_a^g\) as an open subvariety of \((\mathbb{P}^1)^g\) via \(x_i \mapsto [x_i : 1]\), each \(S_i\) extends uniquely to a finite flat morphism \(\overline{S}_i : \mathbb{P}^1 \to \mathbb{P}^1\) of degree \(q^D\) fixing \(\infty = [1 : 0]\), and \(S\) extends to \(\overline{S} = (\overline{S}_1, \dots, \overline{S}_g) : (\mathbb{P}^1)^g \to (\mathbb{P}^1)^g\). Setting
+\[\mathcal{L} := \bigotimes_{i=1}^g \operatorname{pr}_i^* \mathcal{O}_{\mathbb{P}^1}(1)\]
+on \((\mathbb{P}^1)^g\), we have \(\mathcal{L}\) ample and \(\overline{S}^* \mathcal{L} \cong \mathcal{L}^{\otimes q^D}\).
+
+For each \(i \in \{1, \dots, g\}\) and each place \(v \in M_K\), let \(\|\cdot\|_{0, v}\) denote the standard Gauss model metric on \(\mathcal{O}_{\mathbb{P}^1}(1)\) over \(\mathbb{P}^1_{\mathcal{O}_v}\), so that for the global section \(s_{i, \infty}\) vanishing at \(\infty_i\) we have \(-\log_{q_K} \|s_{i, \infty}\|_{0, v}(x) = \log_{q_K}^+ |x|_v\) on \(\mathbb{A}_v^{1, \mathrm{an}}\). By Zhang's Tate limiting construction \cite{Zhang1995}; \cite{Gubler2008}; \cite{Faber2009}, the sequence of semipositive model metrics
+\[\|\cdot\|_{S_i, v}^{(n)} := \bigl((\overline{S}_i^n)^* \|\cdot\|_{0, v}\bigr)^{1 / q^{nD}}\]
+converges uniformly on \(\mathbb{P}_v^{1, \mathrm{an}}\) to a continuous semipositive metric \(\|\cdot\|_{S_i, v}\) on \(\mathcal{O}_{\mathbb{P}^1}(1)\) satisfying \(\overline{S}_i^* \|\cdot\|_{S_i, v} = \|\cdot\|_{S_i, v}^{q^D}\). At every finite place \(v \in M_K\) where all coefficients of \(S_i\) are \(v\)-integral and \(|a_{i, D}|_v = 1\) (all but finitely many places of \(K\)), we have \(\max(1, |S_i(x)|_v) = \max(1, |x|_v)^{q^D}\) identically on \(\mathbb{A}_v^{1, \mathrm{an}}\), so \(\|\cdot\|_{S_i, v} = \|\cdot\|_{0, v}\). Hence \(\overline{\mathcal{L}} := \bigotimes_{i=1}^g \operatorname{pr}_i^* \overline{\mathcal{O}_{\mathbb{P}^1}(1)}_{S_i}\) is an ample line bundle on \((\mathbb{P}^1)^g\) equipped with a semipositive admissible (continuous semipositive adelic) metric in the sense of \cite{Gubler2008} and \cite{Faber2009}.
+
+The local canonical Green function on \(\mathbb{A}_v^{1, \mathrm{an}}\) is
+\[\hat{\lambda}_{S_i, v}(\zeta) := -\log_{q_K} \|s_{i, \infty}\|_{S_i, v}(\zeta) = \lim_{n \to \infty} \frac{\log_{q_K}^+ |S_i^n(x)|_\zeta}{q^{nD}} \ge 0,\]
+and we set \(\hat{\lambda}_{S, v}(\zeta) := \sum_{i=1}^g \hat{\lambda}_{S_i, v}(\operatorname{pr}_i(\zeta)) \ge 0\) on \((\mathbb{A}_v^g)^{\mathrm{an}}\). For every \(P = (x_1, \dots, x_g) \in (\mathbb{P}^1)^g(\overline{K})\) (including boundary points, since \(\overline{S}_i(\infty) = \infty\) has \(\hat{h}_{S_i}(\infty) = 0\)), the global height with respect to \(\overline{\mathcal{L}}\) is
+\[h_{\overline{\mathcal{L}}}(P) = \sum_{i=1}^g \hat{h}_{S_i}(x_i) \ge 0,\]
+which restricts on \(G(\overline{K})\) to \(\hat{h}_S(P) = \sum_{i=1}^g \hat{h}_{\phi_i}(x_i)\).
+
+\begin{stmt}{Lemma 2.1}{Ultrametric Local Subadditivity and Height Comparison}
+\begin{enumerate}
+\tightlist
+\item
+  \textit{For every place \(v \in M_K\), every \(i \in \{1, \dots, g\}\), and all \(x, y \in \mathbb{C}_v\),}
+  \[\hat{\lambda}_{S_i, v}(x \pm y) \le \max\bigl(\hat{\lambda}_{S_i, v}(x),\; \hat{\lambda}_{S_i, v}(y)\bigr), \qquad \hat{\lambda}_{S_i, v}(-x) = \hat{\lambda}_{S_i, v}(x).\]
+  \textit{In particular, if \(\hat{\lambda}_{S_i, v}(\omega) = 0\), then \(\hat{\lambda}_{S_i, v}(x + \omega) = \hat{\lambda}_{S_i, v}(x)\) for all \(x \in \mathbb{C}_v\).}
+\item
+  \textit{For all \(P, Q \in G(\overline{K})\),}
+  \[\hat{h}_S(P \pm Q) \le \hat{h}_S(P) + \hat{h}_S(Q), \qquad \hat{h}_S(-P) = \hat{h}_S(P).\]
+  \textit{In particular, if \(\zeta \in \Phi[\mathrm{tors}]\), then \(\hat{h}_S(P + \zeta) = \hat{h}_S(P)\).}
+\item
+  \textit{There exists a constant \(C_S \ge 0\) depending only on \(S\) such that \(|h_{\mathrm{Weil}}(P) - \hat{h}_S(P)| \le C_S\) for all \(P \in G(\overline{K})\).}
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}[Proof]
+Since every place \(v \in M_K\) is non-archimedean and \(S_i^n\) is additive, the ultrametric inequality gives \(\log_{q_K}^+ |S_i^n(x \pm y)|_v \le \max(\log_{q_K}^+ |S_i^n(x)|_v, \log_{q_K}^+ |S_i^n(y)|_v)\) and \(\log_{q_K}^+ |S_i^n(-x)|_v = \log_{q_K}^+ |S_i^n(x)|_v\). Dividing by \(q^{nD}\) and letting \(n \to \infty\) gives the first display of (1); if \(\hat{\lambda}_{S_i, v}(\omega) = 0\), then \(\hat{\lambda}_{S_i, v}(x + \omega) \le \hat{\lambda}_{S_i, v}(x)\) and reversing \(x = (x + \omega) - \omega\) gives equality. Summing (1) over all places of a finite extension \(K' / K\) containing \(P, Q\) and using \(\max(a, b) \le a + b\) for \(a, b \ge 0\) gives (2), and torsion invariance follows as in (1). Statement (3) follows immediately from the uniform convergence of \(\|\cdot\|_{S_i, v}^{(n)}\) at the finitely many bad places and equality \(\|\cdot\|_{S_i, v} = \|\cdot\|_{0, v}\) elsewhere (compare \cite[\S{}1]{Denis1992a}).
+\end{proof}
+
+\subsection{Berkovich Filled Julia Groups at Infinite Places}
+
+Fix a place \(v \in M_K\) lying over the distinguished place \(\infty\) of \(F = \operatorname{Frac}(A)\) (written \(v \mid \infty\)). Then \(|t|_v > 1\), so \(|t^{c_i}|_v > 1\) for every \(i = 1, \dots, g\). For each \(i\), define the Berkovich filled Julia set
+\[\mathcal{K}_{S_i, v}^{\mathrm{an}} := \{ \zeta \in \mathbb{A}_v^{1, \mathrm{an}} : \hat{\lambda}_{S_i, v}(\zeta) = 0 \}, \qquad \mathcal{K}_{S_i, v} := \mathcal{K}_{S_i, v}^{\mathrm{an}} \cap \mathbb{C}_v.\]
+In higher dimension, define
+\[\mathcal{K}_v^{\mathrm{an}} := \{ \zeta \in (\mathbb{A}_v^g)^{\mathrm{an}} : \hat{\lambda}_{S, v}(\zeta) = 0 \} = \{ \zeta \in (\mathbb{A}_v^g)^{\mathrm{an}} : \operatorname{pr}_i(\zeta) \in \mathcal{K}_{S_i, v}^{\mathrm{an}} \text{ for all } i = 1, \dots, g \},\]
+and \(\mathcal{K}_v := \prod_{i=1}^g \mathcal{K}_{S_i, v} \subset \mathbb{C}_v^g\). Let \(F_\infty\) be the completion of \(F\) at \(\infty\), embedded continuously in \(K_v \subset \mathbb{C}_v\).
+
+By the analytic uniformization of Drinfeld modules \cite{Drinfeld1974}; \cite[Chapter 4]{Goss1996}, for each \(i\) there exists a unique entire surjective \(\mathbb{F}_q\)-linear function (the Drinfeld exponential)
+\[e_i : \mathbb{C}_v \longrightarrow \mathbb{C}_v, \qquad e_i(z) = z \prod_{\lambda \in \Lambda_i \setminus \{0\}} \left(1 - \frac{z}{\lambda}\right) = z + \sum_{k=1}^{\infty} \alpha_{i, k} z^{q^k},\]
+whose kernel \(\Lambda_i \subset \mathbb{C}_v\) is a discrete projective \(A\)-lattice of rank \(r_i\) (so \(V_i := \Lambda_i \otimes_A F_\infty \subset \mathbb{C}_v\) is an \(r_i\)-dimensional \(F_\infty\)-vector subspace of \(\mathbb{C}_v\)) and which satisfies \(e_i(a z) = \phi_{i, a}(e_i(z))\) for all \(a \in A\) and \(z \in \mathbb{C}_v\).
+
+\begin{stmt}{Proposition 2.2}{Structure and Measure of \(\mathcal{K}_{S_i, v}^{\mathrm{an}}\) at \(v \mid \infty\)}
+\textit{Let \(v \mid \infty\) be a place of \(K\) and \(i \in \{1, \dots, g\}\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textit{\(\mathcal{K}_{S_i, v}^{\mathrm{an}}\) consists exclusively of classical Type-1 points: \(\mathcal{K}_{S_i, v}^{\mathrm{an}} = \mathcal{K}_{S_i, v} \subset \mathbb{C}_v\). Likewise, \(\mathcal{K}_v^{\mathrm{an}} = \mathcal{K}_v \subset \mathbb{C}_v^g\).}
+\item
+  \textit{\(\mathcal{K}_{S_i, v} = e_i(V_i)\), and \(e_i\) induces a topological group isomorphism \(V_i / \Lambda_i \xrightarrow{\;\sim\;} \mathcal{K}_{S_i, v}\); in particular, \(\mathcal{K}_{S_i, v}\) is a compact totally disconnected abelian subgroup of \(\mathbb{C}_v\).}
+\item
+  \textit{The Chambert-Loir probability measure \(\mu_{S_i, v} := c_1(\overline{\mathcal{O}_{\mathbb{P}^1}(1)}_{S_i}, v)\) on \(\mathbb{P}_v^{1, \mathrm{an}}\) is supported on \(\mathcal{K}_{S_i, v}\) and equals the unique normalized Haar probability measure on the compact abelian group \(\mathcal{K}_{S_i, v}\).}
+\item
+  \textit{For every constant \(C > 0\), there exist constants \(c_{i, v}', c_{i, v}'' > 0\) (depending on \(S_i, v, C\)) such that for all integers \(L \ge 1\),}
+  \[c_{i, v}' \, q^{-d_i L} \le \mu_{S_i, v}\bigl(\mathcal{K}_{S_i, v} \cap B(0, C |t|_v^{-L})\bigr) \le c_{i, v}'' \, q^{-d_i L},\]
+  \textit{where \(B(0, r) := \{ x \in \mathbb{C}_v : |x|_v \le r \}\).}
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}[Proof]
+Choose \(R_v > 0\) large enough that whenever \(|x|_v > R_v\), the leading term \(a_{i, D} x^{q^D}\) strictly dominates all lower terms of \(S_i(x)\) and \(|a_{i, D}|_v R_v^{q^D - 1} \ge 2\). Then for any Berkovich point \(\zeta \in \mathbb{A}_v^{1, \mathrm{an}}\) with \(|x|_\zeta > R_v\), induction yields \(|S_i^n(x)|_\zeta = |a_{i, D}|_v^{(q^{nD}-1)/(q^D-1)} |x|_\zeta^{q^{nD}}\) and hence \(\hat{\lambda}_{S_i, v}(\zeta) = \log_{q_K} |x|_\zeta + \frac{1}{q^D - 1} \log_{q_K} |a_{i, D}|_v > 0\). Contrapositively, \(\zeta \in \mathcal{K}_{S_i, v}^{\mathrm{an}}\) if and only if \(|S_i^n(x)|_\zeta \le R_v\) for all \(n \ge 0\).
+
+To prove (1), suppose \(\zeta \in \mathbb{A}_v^{1, \mathrm{an}}\) is not Type-1, so its diameter \(r := \inf_{a \in \mathbb{C}_v} |x - a|_\zeta\) satisfies \(r > 0\). If \(\zeta = \zeta_{a, r}\) is a Type-2 or Type-3 point (the Gauss seminorm on the closed disk \(B(a, r)\)), writing \(x = a + y\) and using additivity of \(S_i^n\) gives
+\[S_i^n(x) = S_i^n(a) + t^{c_i n} y + \sum_{k=1}^{nD} b_{n, k} y^{q^k},\]
+so the orthogonality of powers of \(y\) at \(\zeta_{a, r}\) gives \(|S_i^n(x)|_{\zeta_{a, r}} \ge |t^{c_i}|_v^n r\). If \(\zeta\) is a Type-4 point represented by a decreasing sequence of closed disks \(B(a_j, r_j)\) with \(\lim_{j \to \infty} r_j = r > 0\), then \(|S_i^n(x)|_\zeta = \lim_{j \to \infty} |S_i^n(x)|_{\zeta_{a_j, r_j}} \ge |t^{c_i}|_v^n r\) as well. Since \(|t^{c_i}|_v > 1\), we have \(|S_i^n(x)|_\zeta > R_v\) for sufficiently large \(n\), so \(\zeta \notin \mathcal{K}_{S_i, v}^{\mathrm{an}}\). Thus \(\mathcal{K}_{S_i, v}^{\mathrm{an}} = \mathcal{K}_{S_i, v}\). Consequently, for any \(\zeta \in \mathcal{K}_v^{\mathrm{an}}\), every projection \(\operatorname{pr}_i(\zeta) \in \mathcal{K}_{S_i, v}^{\mathrm{an}}\) is a Type-1 point \(a_i \in \mathcal{K}_{S_i, v} \subset \mathbb{C}_v\); hence \(|x_i - a_i|_\zeta = 0\) for all \(i = 1, \dots, g\), so the kernel of the multiplicative seminorm \(|\cdot|_\zeta\) on \(\mathbb{C}_v[x_1, \dots, x_g]\) contains (and hence equals) the maximal ideal \((x_1 - a_1, \dots, x_g - a_g)\). Thus \(\zeta = (a_1, \dots, a_g) \in \mathcal{K}_v\), proving (1).
+
+For (2), because \(\Lambda_i\) is cocompact in the locally compact vector space \(V_i\), the quotient \(V_i / \Lambda_i\) is compact. For every \(z \in V_i\), we have \(t^{c_i n} z \in V_i\), so \(S_i^n(e_i(z)) = e_i(t^{c_i n} z)\) remains in the compact set \(e_i(V_i) \subset \mathbb{C}_v\) for all \(n \ge 0\); hence \(e_i(V_i) \subset \mathcal{K}_{S_i, v}\). Conversely, let \(x \in \mathcal{K}_{S_i, v}\), so \(|S_i^n(x)|_v \le R_v\) for all \(n \ge 0\). By surjectivity of \(e_i\), write \(x = e_i(z)\) with \(z \in \mathbb{C}_v\). For any \(w \in \mathbb{C}_v\), because \(\Lambda_i\) is discrete in \(\mathbb{C}_v\) (hence intersects every bounded closed ball in a finite set), the infimum \(\rho := \operatorname{dist}(w, \Lambda_i) = \inf_{\lambda \in \Lambda_i} |w - \lambda|_v\) is attained at some \(\lambda_0 \in \Lambda_i\). Replacing \(w\) by \(w - \lambda_0\) leaves \(e_i(w)\) unchanged and gives \(|w|_v = \rho \le |w - \lambda|_v\) for all \(\lambda \in \Lambda_i\). In the Weierstrass product \(e_i(w) = w \prod_{\lambda \in \Lambda_i \setminus \{0\}} (1 - w/\lambda)\), every factor satisfies \(|1 - w/\lambda|_v = \rho/|\lambda|_v > 1\) when \(|\lambda|_v < \rho\), \(|1 - w/\lambda|_v = 1\) when \(|\lambda|_v > \rho\), and \(|1 - w/\lambda|_v = |\lambda - w|_v / |\lambda|_v \ge 1\) when \(|\lambda|_v = \rho\). Therefore
+\[|e_i(w)|_v \ge \operatorname{dist}(w, \Lambda_i) \qquad \text{for all } w \in \mathbb{C}_v.\]
+Applying this to \(w = t^{c_i n} z\) gives \(\operatorname{dist}(t^{c_i n} z, \Lambda_i) \le |e_i(t^{c_i n} z)|_v = |S_i^n(x)|_v \le R_v\), so \(\operatorname{dist}(z, t^{-c_i n} \Lambda_i) \le R_v |t^{c_i}|_v^{-n} \to 0\) as \(n \to \infty\). Since \(t^{-c_i n} \Lambda_i \subset V_i\) and the finite-dimensional \(F_\infty\)-subspace \(V_i\) is closed in \(\mathbb{C}_v\), we conclude \(z \in V_i\), hence \(x = e_i(z) \in e_i(V_i)\). Thus \(e_i\) induces a continuous bijection \(V_i / \Lambda_i \to \mathcal{K}_{S_i, v}\) from a compact group to a Hausdorff group, which is a topological group isomorphism.
+
+For (3), we first note that \(\operatorname{supp}(\mu_{S_i, v}) \subset \mathcal{K}_{S_i, v}\): taking any sequence of distinct torsion points \(x_n \in \phi_i[\mathrm{tors}]\) (which is generic in \(\mathbb{P}^1_K\) with \(\hat{h}_{S_i}(x_n) = 0\), whence \(0 \le h_{\overline{\mathcal{O}_{\mathbb{P}^1}(1)}_{S_i}}(\mathbb{P}^1_K) \le 2 \hat{\mu}^{\mathrm{ess}}_{S_i}(\mathbb{P}^1_K) = 0\) so \(h_{\overline{\mathcal{O}_{\mathbb{P}^1}(1)}_{S_i}}(\mathbb{P}^1_K) = 0\)), the equidistribution theorem \cite[Theorem 1.1]{Gubler2008}; \cite[Theorem 4.1]{Faber2009} gives \(\delta_{x_n, v} \xrightarrow{w^*} \mu_{S_i, v}\) (with \(\delta_{x_n, v}\) defined as in Section 2.3), and integrating the continuous nonnegative function \(f_1(\zeta) := \min(1, \hat{\lambda}_{S_i, v}(\zeta))\) (extended by \(1\) at \(\infty\)) yields \(0 \le \int f_1 \, d\mu_{S_i, v} = \lim_{n \to \infty} \int f_1 \, d\delta_{x_n, v} \le \lim_{n \to \infty} \hat{h}_{S_i}(x_n) = 0\), so \(\operatorname{supp}(\mu_{S_i, v}) \subset \mathcal{K}_{S_i, v}^{\mathrm{an}} = \mathcal{K}_{S_i, v}\) by (1). Next, fix any \(\omega \in \mathcal{K}_{S_i, v}\), and let \(T_\omega : \mathbb{P}_v^1 \to \mathbb{P}_v^1\) be the translation automorphism \(x \mapsto x + \omega\) (fixing \(\infty\)). By Lemma 2.1(1), \(\hat{\lambda}_{S_i, v}(x + \omega) = \hat{\lambda}_{S_i, v}(x)\) for every \(x \in \mathbb{C}_v\). Since classical Type-1 points are dense in \(\mathbb{A}_v^{1, \mathrm{an}}\) and both sides are continuous on \(\mathbb{A}_v^{1, \mathrm{an}}\), we have \(\hat{\lambda}_{S_i, v} \circ T_\omega = \hat{\lambda}_{S_i, v}\) on \(\mathbb{A}_v^{1, \mathrm{an}}\), i.e., \(T_\omega^* \|\cdot\|_{S_i, v} = \|\cdot\|_{S_i, v}\) on \(\mathcal{O}_{\mathbb{P}^1}(1)\). By functoriality of Chambert-Loir measures \cite{ChambertLoir2006}; \cite[\S{}2]{Gubler2008}, \((T_\omega)_* \mu_{S_i, v} = \mu_{S_i, v}\) for every \(\omega \in \mathcal{K}_{S_i, v}\). By uniqueness of normalized Haar probability measure on the compact abelian group \(\mathcal{K}_{S_i, v}\), \(\mu_{S_i, v}\) is the Haar measure on \(\mathcal{K}_{S_i, v}\).
+
+For (4), choose \(r_0 \in (0, \inf_{\lambda \in \Lambda_i \setminus \{0\}} |\lambda|_v)\) small enough that \(|e_i(z) - z|_v < |z|_v\) for all \(0 < |z|_v \le r_0\). Then \(e_i\) restricts to an isometric group isomorphism \(B(0, r_0) \xrightarrow{\;\sim\;} B(0, r_0)\) sending \(V_i \cap B(0, r_0)\) onto \(\mathcal{K}_{S_i, v} \cap B(0, r_0)\) (if \(z \in V_i\) has \(|e_i(z)|_v \le r_0\), then \(\operatorname{dist}(z, \Lambda_i) \le |e_i(z)|_v \le r_0\), so translating \(z\) by \(\Lambda_i\) places it in \(V_i \cap B(0, r_0)\)). For every integer \(L \ge 1\), multiplication by \(t^{-L}\) maps \(V_i \cap B(0, r_0)\) bijectively onto \(V_i \cap B(0, r_0 |t|_v^{-L})\). Because \(V_i \cong F_\infty^{r_i}\) is an \(r_i\)-dimensional \(F_\infty\)-vector space containing the compact open \(\mathcal{O}_{F_\infty}\)-lattice \(V_i \cap B(0, r_0)\), the index \([V_i \cap B(0, r_0) : t^{-L}(V_i \cap B(0, r_0))]\) equals the modulus of \(t^L\) acting on \(V_i\), namely \([\Lambda_i : t^L \Lambda_i] = \#(A / tA)^{r_i L} = q^{r_i \deg(t) L} = q^{d_i L}\) (independent of the ramification index and residue degree of \(v \mid \infty\) in \(K / F\)). Hence
+\[\mu_{S_i, v}\bigl(\mathcal{K}_{S_i, v} \cap B(0, r_0 |t|_v^{-L})\bigr) = q^{-d_i L} \, \mu_{S_i, v}\bigl(\mathcal{K}_{S_i, v} \cap B(0, r_0)\bigr).\]
+Choosing an integer \(k_0 \in \mathbb{Z}\) with \(r_0 |t|_v^{-k_0 - 1} \le C \le r_0 |t|_v^{-k_0}\) and adjusting the constants for the finitely many \(L \le \max(0, -k_0)\) yields (4).
+\end{proof}
+
+\subsection{Equidistribution, Support, and Zero Mass on Proper Subvarieties}
+
+For any geometrically integral closed subvariety \(X \subset G_K\) of dimension \(m \ge 1\), let \(\overline{X} \subset (\mathbb{P}^1)^g\) be its Zariski closure. For each closed point \(P \in \overline{X}\) (represented by a point in \(\overline{X}(\overline{K})\) with residue field \(E := K(P)\)) and each place \(v \in M_K\), let \(\delta_{P, v}\) denote the \(\operatorname{Aut}(\mathbb{C}_v / K_v)\)-invariant discrete probability measure on \(\overline{X}_v^{\mathrm{an}}\) obtained as the normalized pushforward of the base-changed \(0\)-cycle \(([P] \times_K \mathbb{C}_v) / \deg(P)\) to \(\overline{X}_v^{\mathrm{an}}\): explicitly,
+\[\delta_{P, v} := \frac{1}{[E : K]} \sum_{w \mid v} [E_w : K_v]_{\mathrm{insep}} \sum_{\sigma : E_w \hookrightarrow \mathbb{C}_v} \delta_{\sigma(P)},\]
+where \(w\) runs over the places of \(E\) above \(v\) and \(\sigma\) runs over all distinct \(K_v\)-embeddings \(E_w \hookrightarrow \mathbb{C}_v\) (of which there are \([E_w : K_v]_{\mathrm{sep}}\), with \([E_w : K_v]_{\mathrm{insep}} [E_w : K_v]_{\mathrm{sep}} = n_w = [E_w : K_v]\)). Because the completion \(K_v / K\) is separable, \([E_w : K_v]_{\mathrm{insep}} = [E : K]_{\mathrm{insep}}\) for every \(w \mid v\), so the inseparable degree cancels and \(\delta_{P, v}\) is the uniform probability measure on the \([E : K]_{\mathrm{sep}}\) distinct \(K\)-conjugates of \(P\) in \(\overline{X}(\mathbb{C}_v)\); moreover, for \(P \in X(\overline{K})\), since \(\hat{\lambda}_{S, v}(\sigma(P)) = \hat{\lambda}_{S, v}(P_w)\) depends only on the place \(w \mid v\), we have \(\int_{X_v^{\mathrm{an}}} \hat{\lambda}_{S, v} \, d\delta_{P, v} = \frac{1}{[E : K]} \sum_{w \mid v} n_w \hat{\lambda}_{S, v}(P_w)\), which is precisely the \(v\)-contribution to \(\hat{h}_S(P)\).
+
+Recall that a sequence \(\{P_n\}_{n \ge 1}\) in \(X(\overline{K})\) is \emph{generic} in \(X\) if every proper Zariski-closed subset \(Z \subsetneq X_{\overline{K}}\) contains only finitely many \(P_n\).
+
+\begin{stmt}{Lemma 2.3}{Generic Subsequence Extraction}
+\textit{Let \(X \subset G_{\overline{K}}\) be an irreducible closed subvariety of dimension \(m \ge 1\). Statements (1) and (2) of Theorem 1.1 are equivalent, and both are equivalent to the existence of a generic sequence \(\{P_n\}\) in \(X(\overline{K})\) with \(\hat{h}_S(P_n) \to 0\).}
+\end{stmt}
+
+\begin{proof}[Proof]
+If (1) holds, then for every \(\varepsilon > 0\) there is \(n_0(\varepsilon)\) with \(\hat{h}_S(P_n) < \varepsilon\) for all \(n > n_0(\varepsilon)\). Because \(\{P_1, \dots, P_{n_0(\varepsilon)}\}\) is finite and \(X\) is irreducible of dimension \(\ge 1\), the tail \(\{P_n : n > n_0(\varepsilon)\}\) remains Zariski-dense in \(X\), hence meets \(X \setminus Z\) for every proper closed \(Z \subsetneq X\). Thus (2) holds. Assuming (2), since \(K\) (and hence \(\overline{K}\)) is countable, the set of proper closed subvarieties of \(X_{\overline{K}}\) is countable; enumerating them as \(Z_1, Z_2, \dots\) and picking \(P_n \in (X \setminus \bigcup_{j=1}^n Z_j)(\overline{K})\) with \(\hat{h}_S(P_n) < 1/n\) produces a generic sequence \(\{P_n\}\) with \(\hat{h}_S(P_n) \to 0\), which implies (1).
+\end{proof}
+
+\begin{stmt}{Proposition 2.4}{Equidistribution, Type-1 Support, and Zero Mass on Proper Subvarieties}
+\textit{Let \(X \subset G_K\) be a geometrically integral closed subvariety of dimension \(m \ge 1\), and let \(\{P_n\}_{n \ge 1}\) be a generic sequence in \(X(\overline{K})\) with \(\hat{h}_S(P_n) \to 0\). Then:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textit{The global height \(h_{\overline{\mathcal{L}}}(\overline{X})\) vanishes, and for every place \(v \in M_K\) the measures \(\delta_{P_n, v}\) converge weakly on \(\overline{X}_v^{\mathrm{an}}\) to the Chambert-Loir probability measure}
+  \[\mu_{\overline{X}, v} := \frac{1}{\deg_{\mathcal{L}}(\overline{X})} c_1(\overline{\mathcal{L}}|_{\overline{X}}, v)^{\wedge m}.\]
+\item
+  \textit{For every place \(v \mid \infty\), the measure \(\mu_{\overline{X}, v}\) is supported on the compact Type-1 set \(X(\mathbb{C}_v) \cap \mathcal{K}_v\); in particular, \(\mu_{\overline{X}, v}(\overline{X}_v^{\mathrm{an}} \setminus X_v^{\mathrm{an}}) = 0\).}
+\item
+  \textit{For every place \(v \mid \infty\) and every proper Zariski-closed subset \(Z \subsetneq X_{\overline{K}}\), we have \(\mu_{\overline{X}, v}(Z(\mathbb{C}_v) \cap \mathcal{K}_v) = 0\).}
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}[Proof]
+(1) For each \(r \ge 1\), the \(r\)-th Tate model metric approximation \(\overline{\mathcal{L}}_r\) of \(\overline{\mathcal{L}}\) is represented on the graph-closure projective model \(\mathcal{X}_r \to B\) of \(\overline{X}\) (constructed explicitly in Section 4.1) by a \(\mathbb{Q}\)-Cartier divisor \(\mathscr{L}_r\) whose \(q^{rD}\)-th multiple is globally generated (hence nef on \(\mathcal{X}_r\)), so \(h_{\overline{\mathcal{L}}_r}(\overline{X}) = \mathscr{L}_r^{m+1} \cdot \mathcal{X}_r \ge 0\); passing to the limit as \(r \to \infty\) by continuity of arithmetic intersections \cite{Gubler1998}; \cite[\S{}3]{Gubler2008} gives \(h_{\overline{\mathcal{L}}}(\overline{X}) \ge 0\). On the other hand, since \(\hat{\mu}^{\mathrm{ess}}_S(\overline{X}) = 0\), Zhang's fundamental inequality over function fields \cite{Zhang1995}; \cite[Propositions 5.10--5.11]{Gubler2008} gives
+\[0 \le \frac{h_{\overline{\mathcal{L}}}(\overline{X})}{(m+1)\deg_{\mathcal{L}}(\overline{X})} \le \hat{\mu}^{\mathrm{ess}}_S(\overline{X}) = 0,\]
+so \(h_{\overline{\mathcal{L}}}(\overline{X}) = 0\). Since \(\overline{\mathcal{L}}|_{\overline{X}}\) is ample with a semipositive admissible metric and \(\{P_n\}\) is a generic sequence with \(h_{\overline{\mathcal{L}}}(P_n) \to 0 = \frac{h_{\overline{\mathcal{L}}}(\overline{X})}{(m+1)\deg_{\mathcal{L}}(\overline{X})}\), the equidistribution theorem over function fields \cite[Theorem 1.1]{Gubler2008}; \cite[Theorem 4.1]{Faber2009} yields \(\delta_{P_n, v} \xrightarrow{w^*} \mu_{\overline{X}, v}\) for every \(v \in M_K\).
+
+(2) Fix \(v \mid \infty\). The truncated function \(f_1(\zeta) := \min(1, \hat{\lambda}_{S, v}(\zeta))\) (extended by \(1\) on \(\overline{X}_v^{\mathrm{an}} \setminus X_v^{\mathrm{an}}\)) is continuous and nonnegative on the compact Berkovich space \(\overline{X}_v^{\mathrm{an}}\), and satisfies \(f_1(\zeta) = 0 \iff \zeta \in X_v^{\mathrm{an}} \cap \mathcal{K}_v^{\mathrm{an}}\). Because \(\hat{\lambda}_{S, u} \ge 0\) at every place \(u \in M_K\) and \(\int_{X_v^{\mathrm{an}}} \hat{\lambda}_{S, v} \, d\delta_{P_n, v}\) equals the \(v\)-contribution to \(\hat{h}_S(P_n)\), we have
+\[0 \le \int_{\overline{X}_v^{\mathrm{an}}} f_1 \, d\delta_{P_n, v} \le \int_{X_v^{\mathrm{an}}} \hat{\lambda}_{S, v} \, d\delta_{P_n, v} \le \hat{h}_S(P_n) \longrightarrow 0.\]
+By weak convergence, \(\int_{\overline{X}_v^{\mathrm{an}}} f_1 \, d\mu_{\overline{X}, v} = 0\), so \(\operatorname{supp}(\mu_{\overline{X}, v}) \subset X_v^{\mathrm{an}} \cap \mathcal{K}_v^{\mathrm{an}} = X(\mathbb{C}_v) \cap \mathcal{K}_v\) by Proposition 2.2(1).
+
+(3) Choose a subset \(I \subset \{1, \dots, g\}\) of cardinality \(m\) such that the coordinate projection \(\pi_I : X \to \mathbb{G}_a^m\) is dominant. Because \(\pi_I\) extends to a global morphism \(\pi_I : \overline{X} \to (\mathbb{P}^1)^m\), the image sequence \(T_n := \pi_I(P_n)\) is generic in \(\mathbb{G}_a^m\) and satisfies \(\hat{h}_{S_I}(T_n) \le \hat{h}_S(P_n) \to 0\). By (1) applied to \((\mathbb{P}^1)^m\) and the product formula for Chambert-Loir measures on products supported on Type-1 points \cite[\S{}2.8]{ChambertLoir2006}; \cite[\S{}3]{Gubler2007}; \cite[\S{}2]{Gubler2008}, we have \(\delta_{T_n, v} \xrightarrow{w^*} \mu_{I, v} := \bigotimes_{i \in I} \mu_{S_i, v}\). Since \((\pi_I)_* \delta_{P_n, v} = \delta_{T_n, v}\) by Galois equivariance of \(\pi_I\), continuity of \(\pi_I : \overline{X}_v^{\mathrm{an}} \to (\mathbb{P}^1)_v^{m, \mathrm{an}}\) gives \((\pi_I)_* \mu_{\overline{X}, v} = \mu_{I, v}\). Since \(\dim Z \le m - 1\), the Zariski closure \(W := \overline{\pi_I(Z)} \subset \mathbb{G}_a^m\) is a proper closed subvariety, so there is a nonzero polynomial \(F \in \mathbb{C}_v[u_i : i \in I]\) vanishing on \(W\). Because each \(\mu_{S_i, v}\) is the Haar measure on the infinite compact group \(\mathcal{K}_{S_i, v}\) (Proposition 2.2(3)), it is atomless. By induction on \(m\) and Fubini's theorem on \(\mu_{I, v} = \bigotimes_{i \in I} \mu_{S_i, v}\), the zero locus of any nonzero polynomial \(F\) in \(\mathcal{K}_{I, v} := \prod_{i \in I} \mathcal{K}_{S_i, v}\) has \(\mu_{I, v}\)-measure zero. Hence
+\[\mu_{\overline{X}, v}\bigl(Z(\mathbb{C}_v) \cap \mathcal{K}_v\bigr) \le \mu_{\overline{X}, v}\bigl(\pi_I^{-1}(W(\mathbb{C}_v) \cap \mathcal{K}_{I, v})\bigr) = \mu_{I, v}\bigl(W(\mathbb{C}_v) \cap \mathcal{K}_{I, v}\bigr) = 0. \qedhere\]
+\end{proof}
+
+\section{Part 1: Nonlinear Exclusion via Box-Counting and Matroid Extension}
+
+In this section we prove, with local analysis at only a single infinite place \(v \mid \infty\), that any irreducible subvariety \(X \subset G_{\overline{K}}\) containing a generic sequence of small points must be a translate of a connected algebraic subgroup.
+
+\begin{stmt}{Theorem 3.1}{Translate of an Algebraic Subgroup}
+\textit{Let \(X \subset G_{\overline{K}}\) be an irreducible closed subvariety of dimension \(m \ge 1\) containing a generic sequence \(\{P_n\}_{n \ge 1}\) in \(X(\overline{K})\) with \(\hat{h}_S(P_n) \to 0\). Then \(X = x_0 + H\) for a point \(x_0 \in X(\overline{K})\) and a connected smooth algebraic subgroup \(H \subset G_{\overline{K}}\).}
+\end{stmt}
+
+\begin{proof}[Proof]
+Replacing \(K\) by a finite extension, we may assume that \(X\) and the reduced identity component \(H_0 := \operatorname{Stab}_G(X)_{\mathrm{red}}^\circ\) of its stabilizer in \(G\) are defined over \(K\) and geometrically integral. Let \(d := \dim H_0 \le m\). If \(d = m\), then for any \(x_0 \in X(\overline{K})\) we have \(x_0 + H_0 \subset X\) with both irreducible of dimension \(m\), so \(X = x_0 + H_0\) and we are done.
+
+Assume for contradiction that \(d < m\). Fix a place \(v \mid \infty\) of \(K\).
+
+\textbf{Step 3.1 (Difference variety \(Y_N\) and generic small sequences).}
+For each integer \(N \ge 2\), define the difference morphism \(\alpha_N : X^N \to G^{N-1}\) by
+\[\alpha_N(x_1, \dots, x_N) := (x_1 - x_2,\; x_2 - x_3,\; \dots,\; x_{N-1} - x_N),\]
+and let \(Y_N := \overline{\alpha_N(X^N)} \subset G^{N-1}\). The set-theoretic fiber of \(\alpha_N\) over \(\alpha_N(x_1, \dots, x_N)\) is isomorphic to \(\bigcap_{j=1}^N (X - x_j)\). Since \(\bigcap_{x \in X(\overline{K})} (X - x) = \operatorname{Stab}_G(X)\), Noetherianity of the Zariski topology on \(G\) yields a finite set \(a_1, \dots, a_N \in X(\overline{K})\) (with \(N \ge 2\)) such that \(\bigcap_{j=1}^N (X - a_j) = \operatorname{Stab}_G(X)\) set-theoretically. The fiber of \(\alpha_N\) over \(\alpha_N(a_1, \dots, a_N)\) therefore has dimension \(d\). By Chevalley's upper semicontinuity theorem for fiber dimension on the source, the generic fiber dimension of \(\alpha_N : X^N \to Y_N\) is at most \(d\); since every fiber contains a translate of \(\operatorname{Stab}_G(X)\), the generic fiber dimension is exactly \(d\), and hence
+\[\dim Y_N = N m - d > (N - 1) m.\]
+
+We construct a generic sequence \(\{Q_k\}_{k \ge 1}\) in \(X^N(\overline{K})\) with \(\hat{h}_{S^{\times N}}(Q_k) \to 0\). Since \(\overline{K}\) is countable, enumerate all proper closed subvarieties of \(X_{\overline{K}}^N\) as \(W_1, W_2, \dots\) and set \(U_k := X^N \setminus \bigcup_{j=1}^k W_j\). We claim by induction on \(r \in \{1, \dots, N\}\) that for every nonempty Zariski-open \(U \subset X^r\) and every \(\varepsilon > 0\), there exists \((x_1, \dots, x_r) \in U(\overline{K})\) with \(\hat{h}_S(x_j) < \varepsilon\) for all \(j = 1, \dots, r\). For \(r = 1\), this follows from the genericity of \(\{P_n\}\) in \(X\). For \(r \ge 2\), the flat projection \(\operatorname{pr}_{1, \dots, r-1}(U) \subset X^{r-1}\) is nonempty and Zariski-open, so by induction we choose \((x_1, \dots, x_{r-1}) \in \operatorname{pr}_{1, \dots, r-1}(U)(\overline{K})\) with \(\hat{h}_S(x_j) < \varepsilon\) for \(j < r\), and then pick \(x_r = P_n\) in the nonempty open fiber \(U_{(x_1, \dots, x_{r-1})} \subset X\) with \(\hat{h}_S(x_r) < \varepsilon\). Applying this claim to \(U = U_k\) with \(\varepsilon = 1 / (k N)\) produces a generic sequence \(Q_k = (x_{k, 1}, \dots, x_{k, N}) \in X^N(\overline{K})\) with \(\hat{h}_{S^{\times N}}(Q_k) = \sum_{j=1}^N \hat{h}_S(x_{k, j}) < 1/k \to 0\).
+
+Set \(R_k := \alpha_N(Q_k) \in Y_N(\overline{K})\). Because \(\alpha_N : X^N \to Y_N\) is dominant, \(\{R_k\}\) is a generic sequence in \(Y_N(\overline{K})\). By Lemma 2.1(2),
+\[\hat{h}_{S^{\times (N-1)}}(R_k) = \sum_{j=1}^{N-1} \hat{h}_S(x_{k, j} - x_{k, j+1}) \le 2 \hat{h}_{S^{\times N}}(Q_k) \longrightarrow 0.\]
+
+\textbf{Step 3.2 (Pushforward identity \((\alpha_N)_* \mu_{\overline{X}, v}^{\otimes N} = \mu_{\overline{Y}_N, v}\)).}
+By Proposition 2.4 applied to \(\overline{X}^N \subset (\mathbb{P}^1)^{gN}\) and \(\overline{Y}_N \subset (\mathbb{P}^1)^{g(N-1)}\), we have \(\delta_{Q_k, v} \xrightarrow{w^*} \mu_{\overline{X}^N, v}\) and \(\delta_{R_k, v} \xrightarrow{w^*} \mu_{\overline{Y}_N, v}\). By the product formula for Chambert-Loir measures \cite[\S{}2.8]{ChambertLoir2006}; \cite[\S{}3]{Gubler2007}; \cite[\S{}2]{Gubler2008} applied to \(\overline{\mathcal{L}}^{\boxtimes N} = \bigotimes_{j=1}^N \operatorname{pr}_j^* \overline{\mathcal{L}}\) on \(\overline{X}^N\), we have \(\mu_{\overline{X}^N, v} = \mu_{\overline{X}, v}^{\otimes N}\).
+
+Because \(\alpha_N\) is defined over \(K\), Galois equivariance of \(\alpha_N\) (together with separability of \(K_v / K\), so fibers on orbits over \(K_v\) have equal cardinality) implies \((\alpha_N)_* \delta_{Q_k, v} = \delta_{R_k, v}\) for every \(k \ge 1\). Although \(\alpha_N\) does not extend to a morphism \(\overline{X}^N \to \overline{Y}_N\) along the boundary at infinity, Proposition 2.4(2) shows that \(\mu_{\overline{X}, v}^{\otimes N}\) is supported on \(X(\mathbb{C}_v)^N \cap \mathcal{K}_v^N \subset X_v^{N, \mathrm{an}}\), so the pushforward Radon measure \((\alpha_N)_* \mu_{\overline{X}, v}^{\otimes N}\) on \(\overline{Y}_{N, v}^{\mathrm{an}}\) is well defined.
+
+Let \(\varphi \in C(\overline{Y}_{N, v}^{\mathrm{an}})\) be any continuous function with \(0 \le \varphi \le 1\). Define the continuous cutoff \(\chi(\zeta) := \max(0, 1 - \hat{\lambda}_{S^{\times N}, v}(\zeta))\) on \(\overline{X}_v^{N, \mathrm{an}}\) (extended by \(0\) on \(\overline{X}_v^{N, \mathrm{an}} \setminus X_v^{N, \mathrm{an}}\)). Because \(\hat{\lambda}_{S^{\times N}, v}(\zeta) \to +\infty\) as \(\zeta \to \overline{X}_v^{N, \mathrm{an}} \setminus X_v^{N, \mathrm{an}}\), the cutoff \(\chi\) has compact support inside \(X_v^{N, \mathrm{an}}\) and satisfies \(\chi \equiv 1\) on \(\mathcal{K}_v^N\). Hence \(\chi \cdot (\varphi \circ \alpha_N)\) extends by \(0\) to a continuous function on the entire compact space \(\overline{X}_v^{N, \mathrm{an}}\). Moreover, \(0 \le 1 - \chi \le \hat{\lambda}_{S^{\times N}, v}\) on \(X_v^{N, \mathrm{an}}\), so
+\[0 \le \int_{X_v^{N, \mathrm{an}}} (1 - \chi)(\varphi \circ \alpha_N) \, d\delta_{Q_k, v} \le \int_{X_v^{N, \mathrm{an}}} \hat{\lambda}_{S^{\times N}, v} \, d\delta_{Q_k, v} \le \hat{h}_{S^{\times N}}(Q_k) \longrightarrow 0.\]
+Consequently,
+\[\begin{aligned}
+\int_{\overline{Y}_{N, v}^{\mathrm{an}}} \varphi \, d\mu_{\overline{Y}_N, v}
+&= \lim_{k \to \infty} \int_{\overline{Y}_{N, v}^{\mathrm{an}}} \varphi \, d\delta_{R_k, v}
+= \lim_{k \to \infty} \int_{X_v^{N, \mathrm{an}}} (\varphi \circ \alpha_N) \, d\delta_{Q_k, v} \\
+&= \lim_{k \to \infty} \int_{\overline{X}_v^{N, \mathrm{an}}} \chi (\varphi \circ \alpha_N) \, d\delta_{Q_k, v}
+= \int_{\overline{X}_v^{N, \mathrm{an}}} \chi (\varphi \circ \alpha_N) \, d\mu_{\overline{X}, v}^{\otimes N}
+= \int_{X(\mathbb{C}_v)^N} (\varphi \circ \alpha_N) \, d\mu_{\overline{X}, v}^{\otimes N},
+\end{aligned}\]
+where the final equality uses \(\operatorname{supp}(\mu_{\overline{X}, v}^{\otimes N}) \subset (X(\mathbb{C}_v) \cap \mathcal{K}_v)^N\) and \(\chi \equiv 1\) on \(\mathcal{K}_v^N\). By linearity, this identity holds for all \(\varphi \in C(\overline{Y}_{N, v}^{\mathrm{an}})\), proving \((\alpha_N)_* \mu_{\overline{X}, v}^{\otimes N} = \mu_{\overline{Y}_N, v}\) as Radon probability measures on \(\overline{Y}_{N, v}^{\mathrm{an}}\).
+
+\textbf{Step 3.3 (Separable projection and local bi-Lipschitz box-counting lower bound).}
+Because \(\overline{K}\) is algebraically closed (hence perfect), the finitely generated extension \(\overline{K}(X) = \overline{K}(x_1, \dots, x_g)\) is separably generated over \(\overline{K}\), so there exists a subset \(I \subset \{1, \dots, g\}\) of cardinality \(|I| = m\) such that \(\{x_i : i \in I\}\) is a separating transcendence basis of \(\overline{K}(X) / \overline{K}\). The coordinate projection \(\pi_I : X \to \mathbb{G}_a^m\) is therefore dominant and separable, hence \'etale on a nonempty Zariski-open subset \(U_0 \subset X_{\mathrm{sm}} \subset X\). Set \(Z := X \setminus U_0 \subsetneq X\).
+
+By Proposition 2.4(2)--(3), \(\mu_{\overline{X}, v}\) is a Radon probability measure on the compact metrizable space \(X(\mathbb{C}_v) \cap \mathcal{K}_v\) with \(\mu_{\overline{X}, v}(Z(\mathbb{C}_v) \cap \mathcal{K}_v) = 0\). By inner regularity, there exists a compact subset \(E \subset U_0(\mathbb{C}_v) \cap \mathcal{K}_v\) with \(\mu_{\overline{X}, v}(E) \ge 1/2\).
+
+Fix any point \(p \in E\). Because \(p \in U_0(\mathbb{C}_v)\) is a smooth point of \(X\) at which \(\pi_I\) is \'etale, there is an affine Zariski-open neighborhood \(U_p \subset \mathbb{G}_a^g\) of \(p\) on which \(X \cap U_p\) is cut out by \(g - m\) regular equations \(f_1 = \dots = f_{g - m} = 0\) whose Jacobian minor with respect to the complementary coordinates \(x_{I^c}\) (\(I^c := \{1, \dots, g\} \setminus I\)) is invertible at \(p\). Choosing \(r_p > 0\) small enough that \(B(p, r_p) \subset U_p(\mathbb{C}_v)\), the non-archimedean Implicit Function Theorem over \(\mathbb{C}_v\) \cite[Part II, Ch. III, \S{}9]{Serre1992} yields both a shrunk fiber uniqueness radius \(r_p'' \in (0, r_p] \cap |\mathbb{C}_v^\times|_v\) and a base radius \(r_p' \in (0, r_p''] \cap |\mathbb{C}_v^\times|_v\), together with a strictly convergent power series map \(\psi_p \in \mathbb{C}_v\langle (u - \pi_I(p)) / r_p' \rangle^{g - m}\) mapping \(B(\pi_I(p), r_p')\) into \(B(p_{I^c}, r_p'')\), whose graph equals \(W_p := X(\mathbb{C}_v) \cap (B(\pi_I(p), r_p') \times B(p_{I^c}, r_p''))\) identically (with no stray local branches). Because \(\psi_p(u) = \sum_\beta c_\beta (u - \pi_I(p))^\beta\) converges strictly on the closed polydisk \(B(\pi_I(p), r_p')\), we have \(|c_\beta|_v (r_p')^{|\beta|} \to 0\) as \(|\beta| \to \infty\), so \(C_p := \max(1, \sup_{|\beta| \ge 1} |c_\beta|_v (r_p')^{|\beta| - 1}) < \infty\). By the ultrametric inequality, every monomial satisfies \(|u^\beta - w^\beta|_v \le (r_p')^{|\beta| - 1} \|u - w\|_v\) on \(B(0, r_p')\), whence
+\[\|x - y\|_v \le C_p \, \|\pi_I(x) - \pi_I(y)\|_v \qquad \text{for all } x, y \in W_p,\]
+where \(\|z\|_v := \max_i |z_i|_v\). By compactness of \(E\), finitely many neighborhoods \(W_{p_1}, \dots, W_{p_s}\) cover \(E\). Put \(E_j := E \cap W_{p_j}\) and \(C_{\mathrm{Lip}} := \max_{1 \le j \le s} C_{p_j} \ge 1\).
+
+Set \(w(I) := \sum_{i \in I} d_i\). For each integer \(L \ge 1\), the set \(\mathcal{K}_{I, v} \cap B(0, |t|_v^{-L})^m\) is a compact open subgroup of the compact abelian group \(\mathcal{K}_{I, v} = \prod_{i \in I} \mathcal{K}_{S_i, v}\). By Proposition 2.2(4), its index in \(\mathcal{K}_{I, v}\) is
+\[[\mathcal{K}_{I, v} : \mathcal{K}_{I, v} \cap B(0, |t|_v^{-L})^m] = \frac{1}{\mu_{I, v}(\mathcal{K}_{I, v} \cap B(0, |t|_v^{-L})^m)} \le C_1 \, q^{w(I) L}\]
+for a constant \(C_1 > 0\) independent of \(L\). Thus \(\mathcal{K}_{I, v}\) is a disjoint union of at most \(C_1 q^{w(I) L}\) cosets \(B_\gamma\) of diameter \(\le |t|_v^{-L}\). Intersecting each \(E_j\) with \(\pi_I^{-1}(B_\gamma)\) and taking a disjoint measurable refinement decomposes \(E = \bigsqcup_{\nu=1}^{M_L} V_\nu\) into \(M_L \le s C_1 q^{w(I) L}\) measurable sets, each satisfying \(\|x - y\|_v \le C_{\mathrm{Lip}} |t|_v^{-L}\) for all \(x, y \in V_\nu\).
+
+Consequently, \(\bigsqcup_{\nu=1}^{M_L} V_\nu^N \subset \alpha_N^{-1}\bigl(B(0, C_{\mathrm{Lip}} |t|_v^{-L})^{g(N-1)}\bigr)\). Applying Step 3.2 and the power-mean (Jensen) inequality \(\sum_{\nu=1}^{M_L} a_\nu^N \ge M_L^{1-N} (\sum_{\nu=1}^{M_L} a_\nu)^N\) yields
+\[\begin{aligned}
+\mu_{\overline{Y}_N, v}\bigl(B(0, C_{\mathrm{Lip}} |t|_v^{-L})^{g(N-1)}\bigr)
+&= \mu_{\overline{X}, v}^{\otimes N}\Bigl(\alpha_N^{-1}\bigl(B(0, C_{\mathrm{Lip}} |t|_v^{-L})^{g(N-1)}\bigr)\Bigr) \\
+&\ge \sum_{\nu=1}^{M_L} \mu_{\overline{X}, v}(V_\nu)^N \ge \frac{\mu_{\overline{X}, v}(E)^N}{M_L^{N-1}} \ge c \, q^{-(N-1) w(I) L},
+\end{aligned}\]
+where \(c := 2^{-N} (s C_1)^{-(N-1)} > 0\) is independent of \(L\).
+
+\textbf{Step 3.4 (Matroid basis extension on \(Y_N\) and contradiction).}
+Index the coordinates of \(G^{N-1} = (\mathbb{G}_a^g)^{N-1}\) by pairs \((j, i) \in \{1, \dots, N-1\} \times \{1, \dots, g\}\), and set \(I_0 := \{1, \dots, N-1\} \times I\). The composition \(\pi_{I_0} \circ \alpha_N : X^N \to (\mathbb{G}_a^m)^{N-1}\) equals the surjective linear difference map \((\mathbb{G}_a^m)^N \twoheadrightarrow (\mathbb{G}_a^m)^{N-1}\) composed with \(\pi_I^{\times N} : X^N \to (\mathbb{G}_a^m)^N\), hence is dominant; thus \(\pi_{I_0} : Y_N \to (\mathbb{G}_a^m)^{N-1}\) is dominant, and the \((N-1)m\) coordinate functions \(\{y_{j, i} : (j, i) \in I_0\}\) are algebraically independent over \(\overline{K}\) in \(\overline{K}(Y_N)\).
+
+Since \(\operatorname{tr.deg}_{\overline{K}} \overline{K}(Y_N) = \dim Y_N = Nm - d > (N-1)m = |I_0|\) and all coordinates \(\{y_{j, i}\}\) generate \(\overline{K}(Y_N)\) over \(\overline{K}\), Steinitz exchange extends \(I_0\) to a transcendence basis \(J \subset \{1, \dots, N-1\} \times \{1, \dots, g\}\) with \(I_0 \subsetneq J\) and \(|J| = Nm - d\), so that the coordinate projection \(\pi_J : Y_N \to \mathbb{G}_a^{Nm - d}\) is dominant.
+
+Because \(\pi_J\) extends to a global morphism \(\pi_J : \overline{Y}_N \to (\mathbb{P}^1)^{Nm - d}\), the sequence \(T_k := \pi_J(R_k)\) is generic in \(\mathbb{G}_a^{Nm - d}(\overline{K})\) and satisfies \(\hat{h}_{S_J}(T_k) \le \hat{h}_{S^{\times (N-1)}}(R_k) \to 0\). By Proposition 2.4(1) and the product formula for Chambert-Loir measures, \((\pi_J)_* \mu_{\overline{Y}_N, v} = \mu_{J, v} := \bigotimes_{(j, i) \in J} \mu_{S_i, v}\). Applying Proposition 2.2(4) to each coordinate in \(J\) yields
+\[\mu_{\overline{Y}_N, v}\bigl(B(0, C_{\mathrm{Lip}} |t|_v^{-L})^{g(N-1)}\bigr) \le \mu_{J, v}\bigl(B(0, C_{\mathrm{Lip}} |t|_v^{-L})^{Nm - d}\bigr) \le C_2 \, q^{-w(J) L}\]
+for a constant \(C_2 > 0\) independent of \(L\), where
+\[w(J) := \sum_{(j, i) \in J} d_i = (N-1) w(I) + \sum_{(j, i) \in J \setminus I_0} d_i \ge (N-1) w(I) + (m - d) \min_{1 \le i \le g} d_i \ge (N-1) w(I) + 1.\]
+Combining the lower bound from Step 3.3 with this upper bound gives \(c \, q^{-(N-1) w(I) L} \le C_2 \, q^{-((N-1) w(I) + 1) L}\), i.e., \(q^L \le C_2 / c\) for all \(L \ge 1\), a contradiction. Therefore \(d = m\) and \(X = x_0 + H_0\).
+\end{proof}
+
+\section{Part 2: Stability of the Connected Subgroup via Siu's Inequality and Formal Logarithms}
+
+We now prove that if a connected algebraic subgroup \(H \subset G_{\overline{K}}\) contains a generic sequence of small points, then \(S(H) = H\).
+
+\begin{stmt}{Theorem 4.1}{\(S\)-Stability of \(H\)}
+\textit{Let \(H \subset G_{\overline{K}}\) be a connected smooth algebraic subgroup of dimension \(m \ge 1\) containing a generic sequence \(\{Q_k\}_{k \ge 1}\) in \(H(\overline{K})\) with \(\hat{h}_S(Q_k) \to 0\). Then \(S(H) = H\).}
+\end{stmt}
+
+Replacing \(K\) by a finite extension, we assume \(H\) is defined over \(K\) and geometrically integral. Choose a coordinate subset \(I \subset \{1, \dots, g\}\) of cardinality \(m\) such that the coordinate projection \(\pi_I : H \to \mathbb{G}_a^m\) is dominant. Because \(\pi_I\) is a dominant homomorphism of smooth connected algebraic groups of the same dimension \(m\), it is surjective with finite kernel, hence a finite flat morphism \cite{Borel1991}.
+
+\subsection{Vanishing of Mixed Heights and Siu Domination}
+
+Let \(\overline{H} \subset (\mathbb{P}^1)^g\) be the Zariski closure of \(H\). The projection \(\pi_I\) extends to a global morphism \(\pi_I : \overline{H} \to (\mathbb{P}^1)^m\). On \(\overline{H}\), decompose \(\overline{\mathcal{L}}_1 := \overline{\mathcal{L}}|_{\overline{H}}\) as \(\overline{\mathcal{L}}_1 = \overline{\mathcal{L}}_2 \otimes \overline{\mathcal{M}}\), where
+\[\overline{\mathcal{L}}_2 := \pi_I^* \overline{\mathcal{L}}_I = \bigotimes_{i \in I} \operatorname{pr}_i^* \overline{\mathcal{O}_{\mathbb{P}^1}(1)}_{S_i}\Big|_{\overline{H}}, \qquad \overline{\mathcal{M}} := \bigotimes_{j \notin I} \operatorname{pr}_j^* \overline{\mathcal{O}_{\mathbb{P}^1}(1)}_{S_j}\Big|_{\overline{H}}.\]
+Note that \(\mathcal{L}_2\) is nef and big on \(\overline{H}\) (indeed, \(c_1(\mathcal{L}_2)^m = \deg(\pi_I) \cdot c_1(\mathcal{L}_I)^m = m! \deg(\pi_I) > 0\)), \(\mathcal{M}\) is nef on \(\overline{H}\), and both carry semipositive admissible metrics with nonnegative point heights \(h_{\overline{\mathcal{L}}_2}(P) \ge 0\) and \(h_{\overline{\mathcal{M}}}(P) \ge 0\) for all \(P \in \overline{H}(\overline{K})\).
+
+\begin{stmt}{Lemma 4.2}{Torsion Preimage Inclusion}
+\textit{Let \(G' := \mathbb{G}_a^{g'}\) be any coordinate subsystem of \(G\) equipped with the induced equal-degree product endomorphism \(S' := (S_{j_1}, \dots, S_{j_{g'}})\) and torsion subgroup \(\Phi'[\mathrm{tors}] := \prod_{\nu=1}^{g'} \phi_{j_\nu}[\mathrm{tors}]\). Let \(H \subset G'_{\overline{K}}\) be a reduced connected algebraic subgroup of dimension \(m \ge 1\) containing a generic sequence \(\{Q_k\}_{k \ge 1}\) in \(H(\overline{K})\) with \(\hat{h}_{S'}(Q_k) \to 0\), and let \(I \subset \{j_1, \dots, j_{g'}\}\) be a coordinate subset of cardinality \(m\) such that \(\pi_I : H \twoheadrightarrow \mathbb{G}_a^m\) is dominant (hence finite flat). Then \(\pi_I^{-1}(\Phi_I[\mathrm{tors}]) \subset \Phi'[\mathrm{tors}]\), where \(\Phi_I[\mathrm{tors}] := \prod_{i \in I} \phi_i[\mathrm{tors}] \subset \mathbb{G}_a^m(\overline{K})\).}
+\end{stmt}
+
+\begin{proof}[Proof]
+If \(m = g'\), then \(H = G'\), \(\pi_I\) is the identity, and the assertion is immediate. Assume \(m < g'\) (replacing \(G\) by \(G'\) in the notation above, so \(\overline{\mathcal{M}}\) is nontrivial). For every rational number \(\lambda \in \mathbb{Q}_{>0}\), choose an integer \(k_\lambda \ge 1\) such that \(k_\lambda \lambda \in \mathbb{Z}\). The integral line bundle \(k_\lambda (\mathcal{L}_2 + \lambda \mathcal{M})\) is ample on \(\overline{H}\) (writing \(\mathcal{L}_2 + \lambda \mathcal{M} = (1 - \lambda)\mathcal{L}_2 + \lambda \mathcal{L}_1\) for \(\lambda \le 1\) and \(\mathcal{L}_1 + (\lambda - 1)\mathcal{M}\) for \(\lambda > 1\)) and carries a semipositive admissible metric whose Tate model approximations \(\mathscr{L}_{2, r} + \lambda \mathscr{M}_r\) are nef on \(\mathcal{H}_r\) (giving \(h_{\overline{\mathcal{L}}_2 + \lambda \overline{\mathcal{M}}}(\overline{H}) \ge 0\) by continuity of arithmetic intersections as \(r \to \infty\)). Along our generic sequence \(\{Q_k\} \subset H(\overline{K})\), since \(0 \le h_{\overline{\mathcal{L}}_2}(Q_k), h_{\overline{\mathcal{M}}}(Q_k) \le \hat{h}_{S'}(Q_k) \to 0\), we have \(h_{\overline{\mathcal{L}}_2 + \lambda \overline{\mathcal{M}}}(Q_k) \to 0\). Applying Zhang's fundamental inequality \cite{Zhang1995}; \cite[Propositions 5.10--5.11]{Gubler2008} to the integral ample bundle \(k_\lambda (\overline{\mathcal{L}}_2 + \lambda \overline{\mathcal{M}})\) and dividing by \(k_\lambda^{m+1}\) yields
+\[h_{\overline{\mathcal{L}}_2 + \lambda \overline{\mathcal{M}}}(\overline{H}) = \sum_{k=0}^{m+1} \binom{m+1}{k} \lambda^k \bigl(\widehat{c}_1(\overline{\mathcal{L}}_2)^{m+1-k} \cdot \widehat{c}_1(\overline{\mathcal{M}})^k \cdot \overline{H}\bigr) = 0 \qquad \text{for all } \lambda \in \mathbb{Q}_{>0}.\]
+Because a polynomial in \(\lambda\) vanishing on \(\mathbb{Q}_{>0}\) has all coefficients zero, we obtain
+\[\widehat{c}_1(\overline{\mathcal{L}}_2)^{m+1} \cdot \overline{H} = 0 \qquad \text{and} \qquad \widehat{c}_1(\overline{\mathcal{L}}_2)^m \cdot \widehat{c}_1(\overline{\mathcal{M}}) \cdot \overline{H} = 0.\]
+
+Now fix a rational number \(\varepsilon \in (0, 1]\) small enough that
+\[\kappa := c_1(\mathcal{L}_2)^m - m \varepsilon \, c_1(\mathcal{L}_2)^{m-1} \cdot c_1(\mathcal{M}) > 0,\]
+which exists since \(c_1(\mathcal{L}_2)^m = m! \deg(\pi_I) > 0\). Let \(\eta \in \mathbb{Q}_{>0}\) be arbitrary. For each integer \(r \ge 1\), let \(\overline{\mathcal{L}}_{2, r}\) and \(\overline{\mathcal{M}}_r\) denote the \(r\)-th Tate semipositive model-metric approximations to \(\overline{\mathcal{L}}_2\) and \(\overline{\mathcal{M}}\) obtained from \(\|\cdot\|_{S_j, v}^{(r)}\) (Section 2.1). By uniform convergence of these metrics, there exists \(\delta_r \to 0\) as \(r \to \infty\) such that \(|h_{\overline{\mathcal{L}}_{2, r}}(P) - h_{\overline{\mathcal{L}}_2}(P)| \le \delta_r\) and \(|h_{\overline{\mathcal{M}}_r}(P) - h_{\overline{\mathcal{M}}}(P)| \le \delta_r\) for all \(P \in \overline{H}(\overline{K})\), while \(\widehat{c}_1(\overline{\mathcal{L}}_{2, r})^{m+1} \cdot \overline{H} \to 0\) and \(\widehat{c}_1(\overline{\mathcal{L}}_{2, r})^m \cdot \widehat{c}_1(\overline{\mathcal{M}}_r) \cdot \overline{H} \to 0\) by continuity of arithmetic intersection numbers under uniform convergence of semipositive metrics \cite{Gubler1998}; \cite[\S{}3]{Gubler2008}. Choose \(r\) sufficiently large that
+\[\delta_r \le \frac{\eta}{10}, \qquad \bigl|\widehat{c}_1(\overline{\mathcal{L}}_{2, r})^{m+1} \cdot \overline{H}\bigr| \le \frac{\eta \kappa}{4}, \qquad \varepsilon \bigl|\widehat{c}_1(\overline{\mathcal{L}}_{2, r})^m \cdot \widehat{c}_1(\overline{\mathcal{M}}_r) \cdot \overline{H}\bigr| \le \frac{\eta \kappa}{4}.\]
+
+We construct an explicit projective model \(\sigma_r : \mathcal{H}_r \to B\) of \(\overline{H}\) over the smooth projective curve \(B\) on which \(\overline{\mathcal{L}}_{2, r}\) and \(\overline{\mathcal{M}}_r\) are represented by nef \(\mathbb{Q}\)-Cartier divisors. For each \(j \in \{1, \dots, g\}\), let \(\mathcal{P}_{j, r} \to B\) be the Zariski closure in \(\mathbb{P}^1_B \times_B \mathbb{P}^1_B\) of the graph of the rational map \(\overline{S}_j^r : \mathbb{P}^1_B \dashrightarrow \mathbb{P}^1_B\) (which is already a morphism over \(B\) away from the finitely many bad places of \(S_j\)). Let \(\mathcal{O}_{j, r}\) be the pullback of \(\mathcal{O}_{\mathbb{P}^1_B}(1)\) along the second projection \(\mathcal{P}_{j, r} \to \mathbb{P}^1_B\). Because \(\mathcal{O}_{\mathbb{P}^1_B}(1)\) is globally generated on \(\mathbb{P}^1_B\), \(\mathcal{O}_{j, r}\) is globally generated (hence nef) on \(\mathcal{P}_{j, r}\), and \(q^{-rD} \mathcal{O}_{j, r}\) represents the \(r\)-th Tate model metric \(\|\cdot\|_{S_j, v}^{(r)}\) on \(\mathcal{O}_{\mathbb{P}^1}(1)\). Let \(\mathcal{H}_r\) be the Zariski closure of \(\overline{H}\) in \(\mathcal{P}_{1, r} \times_B \cdots \times_B \mathcal{P}_{g, r}\), equipped with its projection \(\sigma_r : \mathcal{H}_r \to B\). Then \(\mathcal{H}_r\) is an integral projective \((m+1)\)-fold over \(\mathbb{F}_{q_K}\), and the pullbacks
+\[\mathscr{L}_{2, r} := \frac{1}{q^{rD}} \sum_{i \in I} \operatorname{pr}_i^* \mathcal{O}_{i, r}\Big|_{\mathcal{H}_r}, \qquad \mathscr{M}_r := \frac{1}{q^{rD}} \sum_{j \notin I} \operatorname{pr}_j^* \mathcal{O}_{j, r}\Big|_{\mathcal{H}_r}\]
+are \(\mathbb{Q}\)-Cartier divisors on \(\mathcal{H}_r\) whose \(q^{rD}\)-th multiples are globally generated, hence both \(\mathscr{L}_{2, r}\) and \(\mathscr{M}_r\) are nef on \(\mathcal{H}_r\). With our base-\(q_K\) logarithmic height normalization, geometric intersection numbers of \(\mathscr{L}_{2, r}\) and \(\mathscr{M}_r\) on \(\mathcal{H}_r\) coincide identically with the corresponding arithmetic intersection numbers of \(\overline{\mathcal{L}}_{2, r}\) and \(\overline{\mathcal{M}}_r\) on \(\overline{H}\) \cite[\S{}3]{Gubler2008}.
+
+Fix a closed point \(b_0 \in B\) of degree \(d_0 := [k(b_0) : \mathbb{F}_{q_K}]\) with fiber \(F_0 := \sigma_r^*(b_0)\) (a nef Cartier divisor on \(\mathcal{H}_r\)), and define the nef \(\mathbb{Q}\)-Cartier divisors on \(\mathcal{H}_r\):
+\[\mathscr{A} := \mathscr{L}_{2, r} + \frac{\eta}{d_0} F_0, \qquad \mathscr{B} := \varepsilon \mathscr{M}_r.\]
+Using \(F_0^2 = 0\), \(F_0 \cdot \mathscr{L}_{2, r}^m = d_0 c_1(\mathcal{L}_2)^m\), and \(F_0 \cdot \mathscr{L}_{2, r}^{m-1} \cdot \mathscr{M}_r = d_0 c_1(\mathcal{L}_2)^{m-1} \cdot c_1(\mathcal{M})\), we compute
+\[\begin{aligned}
+\mathscr{A}^{m+1} - (m+1) \mathscr{A}^m \cdot \mathscr{B}
+&= \mathscr{L}_{2, r}^{m+1} + (m+1)\eta \, c_1(\mathcal{L}_2)^m - (m+1)\varepsilon \, \mathscr{L}_{2, r}^m \cdot \mathscr{M}_r \\
+&\qquad - (m+1) m \eta \varepsilon \, c_1(\mathcal{L}_2)^{m-1} \cdot c_1(\mathcal{M}) \\
+&= (m+1)\eta \kappa + \mathscr{L}_{2, r}^{m+1} - (m+1)\varepsilon \, \mathscr{L}_{2, r}^m \cdot \mathscr{M}_r \\
+&\ge (m+1)\eta \kappa - \frac{\eta \kappa}{4} - \frac{(m+1)\eta \kappa}{4} \ge \frac{m+1}{2} \eta \kappa > 0.
+\end{aligned}\]
+By Siu's geometric inequality \cite[Theorem 2.2.15]{Lazarsfeld2004} (passing via flat base change to \(\overline{\mathbb{F}}_{q_K}\), which preserves both intersection numbers and \(h^0\), the proof of Theorem 2.2.15 via ample perturbation, Bertini's theorem for very ample linear systems over an algebraically closed field, and asymptotic Riemann--Roch holds on any integral projective variety in arbitrary characteristic; compare \cite[\S{}3]{Gubler2008} and the arithmetic counterpart \cite[Theorem 2.2]{Yuan2008}), the \(\mathbb{Q}\)-Cartier divisor \(\mathscr{A} - \mathscr{B}\) is big on \(\mathcal{H}_r\). Hence there exists an integer \(M_0 \ge 1\) (with \(M_0 \mathscr{A}\) and \(M_0 \mathscr{B}\) Cartier) and a nonzero global section \(s \in H^0(\mathcal{H}_r, M_0(\mathscr{A} - \mathscr{B}))\). Let \(Z_\eta \subsetneq \overline{H}\) be the proper closed subvariety cut out by \(s\) on the generic fiber \(\overline{H}\).
+
+For any point \(P \in (\overline{H} \setminus Z_\eta)(\overline{K})\), let \(C_P \subset \mathcal{H}_r\) be its Zariski closure over \(B\) (an integral proper curve with \(\deg(C_P / B) = [K(P) : K]\), including any inseparable degree). Because \(s|_{C_P} \not\equiv 0\), pulling back \(s|_{C_P}\) to the normalization \(\nu : \widetilde{C}_P \to C_P\) produces a nonzero global section of \(\nu^*(M_0(\mathscr{A} - \mathscr{B}))\), so \(M_0(\mathscr{A} - \mathscr{B}) \cdot C_P = \deg_{\widetilde{C}_P}(\nu^* M_0(\mathscr{A} - \mathscr{B})) \ge 0\) (regardless of whether \(C_P\) meets singularities or bad fibers of \(\mathcal{H}_r\)). Dividing by \(M_0 [K(P) : K]\) yields
+\[h_{\overline{\mathcal{L}}_{2, r}}(P) + \eta - \varepsilon h_{\overline{\mathcal{M}}_r}(P) \ge 0.\]
+Using \(|h_{\overline{\mathcal{L}}_{2, r}}(P) - h_{\overline{\mathcal{L}}_2}(P)| \le \eta / 10\), \(|h_{\overline{\mathcal{M}}_r}(P) - h_{\overline{\mathcal{M}}}(P)| \le \eta / 10\), and \(\varepsilon \le 1\), we obtain
+\[h_{\overline{\mathcal{M}}}(P) \le \frac{1}{\varepsilon} h_{\overline{\mathcal{L}}_2}(P) + \frac{2\eta}{\varepsilon} \qquad \text{for all } P \in (H \setminus Z_\eta)(\overline{K}).\]
+
+Finally, let \(P \in \pi_I^{-1}(\Phi_I[\mathrm{tors}])\) be arbitrary, and let \(\eta \in \mathbb{Q}_{>0}\) be arbitrary. Because \(\Phi_I[\mathrm{tors}] = \prod_{i \in I} \phi_i[\mathrm{tors}]\) is Zariski-dense in \(\mathbb{G}_a^m\) and \(\pi_I : H \twoheadrightarrow \mathbb{G}_a^m\) is finite surjective, \(\pi_I^{-1}(\Phi_I[\mathrm{tors}])\) is Zariski-dense in \(H\). Therefore \(\pi_I^{-1}(\Phi_I[\mathrm{tors}])\) is not contained in the proper closed subset \(Z_\eta \cup (Z_\eta - P) \subsetneq H\), so there exists \(Q \in \pi_I^{-1}(\Phi_I[\mathrm{tors}])\) such that \(Q \notin Z_\eta\) and \(P + Q \notin Z_\eta\). Since \(\pi_I(Q) \in \Phi_I[\mathrm{tors}]\) and \(\pi_I(P + Q) = \pi_I(P) + \pi_I(Q) \in \Phi_I[\mathrm{tors}]\), we have \(h_{\overline{\mathcal{L}}_2}(Q) = h_{\overline{\mathcal{L}}_2}(P + Q) = 0\), hence
+\[\hat{h}_S(Q) = h_{\overline{\mathcal{M}}}(Q) \le \frac{2\eta}{\varepsilon}, \qquad \hat{h}_S(P + Q) = h_{\overline{\mathcal{M}}}(P + Q) \le \frac{2\eta}{\varepsilon}.\]
+By Lemma 2.1(2), \(\hat{h}_S(P) = \hat{h}_S((P + Q) - Q) \le \hat{h}_S(P + Q) + \hat{h}_S(Q) \le 4\eta / \varepsilon\). Letting \(\eta \to 0^+\) (with \(\varepsilon\) fixed) gives \(\hat{h}_S(P) = 0\), so \(P \in \Phi[\mathrm{tors}]\).
+\end{proof}
+
+\subsection{Two-Variable Torsion Rigidity via Frobenius Descent and a Single Good Finite Place}
+
+We next prove the two-variable rigidity theorem. Notably, the single good finite place \(\mathfrak{q}\) chosen in Step 4.2.2 is the only finite place at which local analysis is carried out in the entire paper (the local analysis of Sections 2 and 3 uses only a single infinite place \(v \mid \infty\), while global arguments such as Northcott's theorem use all places).
+
+\begin{stmt}{Proposition 4.3}{Two-Variable Torsion Rigidity}
+\textit{Let \(\phi_1, \phi_2\) be Drinfeld \(A\)-modules over \(K\) of arbitrary ranks \(r_1, r_2 \ge 1\), with \(S_1 = \phi_{1, t^{c_1}}\) and \(S_2 = \phi_{2, t^{c_2}}\) of equal degree \(q^D\). Let \(C \subset \mathbb{G}_{a, K}^2\) be a geometrically integral \(1\)-dimensional connected smooth algebraic subgroup defined scheme-theoretically by a single additive equation \(\widetilde{P}(y) = \widetilde{Q}(x)\) with nonzero additive polynomials \(\widetilde{P}, \widetilde{Q} \in K[\tau_p]\). Write \(\widetilde{P} = P_0 \circ \tau_p^{e_2}\) and \(\widetilde{Q} = Q_0 \circ \tau_p^{e_1}\) with \(e_1, e_2 \in \mathbb{Z}_{\ge 0}\) and separable \(P_0, Q_0 \in K[\tau_p]\), and set \(e := \max(e_1, e_2)\). Suppose that for every \(x \in \phi_1[\mathrm{tors}]\), every \(y \in \overline{K}\) with \((x, y) \in C(\overline{K})\) lies in \(\phi_2[\mathrm{tors}]\). Then:}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textit{\(r_1 p^{e - e_1} = r_2 p^{e - e_2}\) (in particular, \(r_1 / r_2 = p^{e_1 - e_2} \in p^{\mathbb{Z}}\)).}
+\item
+  \textit{For every \(a \in A \setminus \{0\}\), the curve \(C\) is stable under \((\phi_{1, a^{p^{e - e_1}}},\; \phi_{2, a^{p^{e - e_2}}})\).}
+\item
+  \textit{\((S_1, S_2)(C) = C\).}
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}[Proof]
+By hypothesis, for every \(x \in \phi_1[\mathrm{tors}]\), the finite nonempty fiber \(\{ y \in \overline{K} : (x, y) \in C(\overline{K}) \}\) is contained in \(\phi_2[\mathrm{tors}]\). Thus \(C(\overline{K}) \cap (\phi_1[\mathrm{tors}] \times \phi_2[\mathrm{tors}])\) is infinite, hence Zariski-dense in the irreducible curve \(C\). Since \(\widetilde{Q} \neq 0\), the second projection \(\pi_2 : C \twoheadrightarrow \mathbb{G}_a\) is finite surjective. Applying Lemma 4.2 to the connected subgroup \(C \subset \mathbb{G}_a^2\) (using its dense torsion points as a generic sequence of height zero) with projection \(\pi_2\) gives the symmetric inclusion: for every \(y \in \phi_2[\mathrm{tors}]\), every \(x \in \overline{K}\) with \((x, y) \in C(\overline{K})\) lies in \(\phi_1[\mathrm{tors}]\).
+
+\textbf{Step 4.2.1 (Frobenius descent to \(R = A^{p^e}\)).}
+Define the subring
+\[R := A^{p^e} = \{ a^{p^e} : a \in A \} \subset A \subset K.\]
+Because the \(p^e\)-th power map \(a \mapsto a^{p^e}\) is a ring isomorphism \(A \xrightarrow{\;\sim\;} R\) preserving \(\mathbb{F}_q\) setwise (since \(\mathbb{F}_q^{p^e} = \mathbb{F}_q\)), \(R\) is the ring of functions regular away from \(\infty\) on a smooth projective geometrically integral curve over \(\mathbb{F}_q\), and \(F_R := \operatorname{Frac}(R) = F^{p^e}\) satisfies \([F : F_R] = p^e\), so \([K : F_R] = p^e [K : F] < \infty\).
+
+For \(i \in \{1, 2\}\) and any \(c \in R\), write \(c = a_i^{p^{e_i}}\) with the unique element \(a_i \in A^{p^{e - e_i}} \subset A\). Writing \(\phi_{i, a_i}(x) = a_i x + \sum_{k=1}^{n_i} b_{i, k}(a_i) x^{q^k} \in K[x]\), define
+\[\widetilde{\phi}_{i, c}(u) := c u + \sum_{k=1}^{n_i} b_{i, k}(a_i)^{p^{e_i}} u^{q^k} \in K[\tau_q].\]
+Then \(\widetilde{\phi}_{i, c}(x^{p^{e_i}}) = (\phi_{i, a_i}(x))^{p^{e_i}}\) identically. One verifies directly that \(\widetilde{\phi}_i : R \to K[\tau_q]\) is an \(\mathbb{F}_q\)-algebra homomorphism with linear part \(\partial(\widetilde{\phi}_{i, c}) = c\), and for \(c = a_0^{p^e} \in R \setminus \{0\}\) (so \(a_i = a_0^{p^{e - e_i}}\)),
+\[\deg_u(\widetilde{\phi}_{i, c}) = \deg_x(\phi_{i, a_i}) = \#(A / a_i A)^{r_i} = \#(A / a_0 A)^{r_i p^{e - e_i}} = \#(R / c R)^{r_i p^{e - e_i}}.\]
+Hence \(\widetilde{\phi}_1, \widetilde{\phi}_2\) are Drinfeld \(R\)-modules over \(K\) of ranks \(\tilde{r}_1 := r_1 p^{e - e_1}\) and \(\tilde{r}_2 := r_2 p^{e - e_2}\), respectively. Since \(a \in A \setminus \{0\} \implies a^{p^e} \in R \setminus \{0\}\), the Frobenius bijection \(x \mapsto x^{p^{e_i}}\) on \(\overline{K}\) maps \(\phi_i[\mathrm{tors}]\) bijectively onto \(\widetilde{\phi}_i[\mathrm{tors}]\).
+
+Let \(\widetilde{C} := \{ (u, v) \in \mathbb{G}_a^2 : P_0(v) = Q_0(u) \}\). Since \(\partial_v(P_0(v) - Q_0(u)) = P_0'(0) \in K^\times\) is a nonzero constant, \(\widetilde{C}\) is smooth everywhere (hence reduced). Furthermore, the purely inseparable morphism \((x, y) \mapsto (x^{p^{e_1}}, y^{p^{e_2}})\) is a universal homeomorphism of \(\mathbb{G}_a^2\) mapping the irreducible connected curve \(C\) onto \(\widetilde{C}\); hence \(\widetilde{C}\) is smooth, connected, and geometrically integral over \(K\). (In particular, \(P_0\) and \(Q_0\) share no nontrivial common left factor \(U \in K[\tau_p]\), as otherwise \(\widetilde{C}\) would decompose into \(\#\ker(U)\) disjoint translates.) Moreover, the bidirectional torsion property on \(C\) translates directly to \(\widetilde{C}\):
+\[\begin{gathered}\forall u \in \widetilde{\phi}_1[\mathrm{tors}],\; P_0(v) = Q_0(u) \implies v \in \widetilde{\phi}_2[\mathrm{tors}]; \\ \forall v \in \widetilde{\phi}_2[\mathrm{tors}],\; P_0(v) = Q_0(u) \implies u \in \widetilde{\phi}_1[\mathrm{tors}].\end{gathered} \tag{4.1}\]
+
+\textbf{Step 4.2.2 (Local torsion bijection at a single good finite place \(\mathfrak{q}\)).}
+Choose a single finite place \(\mathfrak{q} \in M_K\), lying over a nonzero prime ideal \(\mathfrak{p} \in \operatorname{Spec} R\), at which both \(\widetilde{\phi}_1\) and \(\widetilde{\phi}_2\) have good reduction in the given coordinates (that is, for every \(a \in R\), all coefficients of \(\widetilde{\phi}_{i, a}\) lie in \(\mathcal{O}_{\mathfrak{q}}\) and its leading coefficient lies in \(\mathcal{O}_{\mathfrak{q}}^\times\); since \(R\) is a finitely generated \(\mathbb{F}_q\)-algebra, this holds at all but finitely many places \(\mathfrak{q}\) without changing coordinates) and both \(P_0\) and \(Q_0\) have \(\mathfrak{q}\)-integral coefficients with \(P_0'(0), Q_0'(0) \in \mathcal{O}_{\mathfrak{q}}^\times\). Pick an element \(\varpi \in \mathfrak{p} \setminus \mathfrak{p}^2\) (so \(\operatorname{ord}_{\mathfrak{p}}(\varpi) = 1\) and \(e_{\mathfrak{q}} := \operatorname{ord}_{\mathfrak{q}}(\varpi) \ge 1\)). Let \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}} := \{ z \in \mathbb{C}_{\mathfrak{q}} : |z|_{\mathfrak{q}} < 1 \}\) be the open unit disk.
+
+We verify that the \(\mathfrak{p}\)-power torsion in \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) equals the full torsion in \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\):
+\[\widetilde{\phi}_i[\mathfrak{p}^\infty]^\circ := \bigcup_{n \ge 1} \bigl(\ker(\widetilde{\phi}_{i, \varpi^n}) \cap \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\bigr) = \widetilde{\phi}_i[\mathrm{tors}] \cap \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}.\]
+Indeed, the inclusion \(\subset\) is immediate. Conversely, let \(z \in \widetilde{\phi}_i[\mathrm{tors}] \cap \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\), and factor its \(R\)-annihilator ideal in the Dedekind domain \(R\) as \(\operatorname{Ann}_R(z) = \mathfrak{p}^n \cdot \mathfrak{b}\) with \(\mathfrak{p} \nmid \mathfrak{b}\). By the Chinese Remainder Theorem, choose \(\alpha \in R\) with \(\alpha \equiv 1 \pmod{\mathfrak{p}^n}\) and \(\alpha \equiv 0 \pmod{\mathfrak{b}}\), and put \(z_1 := \widetilde{\phi}_{i, \alpha}(z)\) and \(z_2 := z - z_1\). Because \(\widetilde{\phi}_i\) has \(\mathfrak{q}\)-integral coefficients, both \(z_1\) and \(z_2\) lie in \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\). Moreover, \(z_2\) is annihilated by \(\mathfrak{b}\); picking any \(b \in \mathfrak{b} \setminus \mathfrak{p}\) gives \(b \in \mathcal{O}_{\mathfrak{q}}^\times\), so \(|\widetilde{\phi}_{i, b}(z_2)|_{\mathfrak{q}} = |z_2|_{\mathfrak{q}}\) and hence \(z_2 = 0\). Therefore \(z = z_1\) is annihilated by \(\mathfrak{p}^n\), and in particular by \(\varpi^n \in \mathfrak{p}^n\), proving the claimed equality.
+
+Moreover, \(\widetilde{\phi}_i[\mathfrak{p}^\infty]^\circ\) is infinite: because \(\widetilde{\phi}_i\) has good reduction at \(\mathfrak{q} \mid \mathfrak{p}\) of height \(1 \le h_i \le \tilde{r}_i\) and \(\operatorname{ord}_{\mathfrak{p}}(\varpi) = 1\), the reduction modulo \(\mathfrak{q}\) of \(\widetilde{\phi}_{i, \varpi^n}(z)\) has lowest-degree term of degree \(q_{\mathfrak{p}}^{n h_i}\) (where \(q_{\mathfrak{p}} = \#(R / \mathfrak{p}) \ge q\); see \cite[\S{}4.10]{Goss1996}), so by the Newton polygon of \(\widetilde{\phi}_{i, \varpi^n}(z) \in \mathcal{O}_{\mathfrak{q}}[z]\), we have \(\#(\ker(\widetilde{\phi}_{i, \varpi^n}) \cap \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}) = q_{\mathfrak{p}}^{n h_i} \to \infty\) as \(n \to \infty\).
+
+Because \(P_0, Q_0 \in \mathcal{O}_{\mathfrak{q}}[\tau_p]\) satisfy \(P_0'(0), Q_0'(0) \in \mathcal{O}_{\mathfrak{q}}^\times\), the formal power series inverse \(P_0^{-1} \in \mathcal{O}_{\mathfrak{q}}[[z]]\) exists and is additive with \((P_0^{-1})'(0) = P_0'(0)^{-1} \in \mathcal{O}_{\mathfrak{q}}^\times\). Thus
+\[\psi := P_0^{-1} \circ Q_0 \in \mathcal{O}_{\mathfrak{q}}[[u]] \cap K[[u]]\]
+is an additive power series with \(\gamma_0 := \psi'(0) = Q_0'(0) / P_0'(0) \in \mathcal{O}_{\mathfrak{q}}^\times \cap K^\times\), inducing an isometric group isomorphism \(\psi : \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}} \xrightarrow{\;\sim\;} \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) with \(P_0(\psi(u)) = Q_0(u)\) for all \(u \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\).
+
+If \(u \in \widetilde{\phi}_1[\mathfrak{p}^\infty]^\circ \subset \overline{K}\), then \(v := \psi(u) \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) satisfies the nonzero polynomial equation \(P_0(v) = Q_0(u) \in \overline{K}\), so \(v \in \overline{K}\); by (4.1), \(v \in \widetilde{\phi}_2[\mathrm{tors}] \cap \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}} = \widetilde{\phi}_2[\mathfrak{p}^\infty]^\circ\). Applying the symmetric argument to \(\psi^{-1} = Q_0^{-1} \circ P_0\) yields the exact bijection
+\[\psi\bigl(\widetilde{\phi}_1[\mathfrak{p}^\infty]^\circ\bigr) = \widetilde{\phi}_2[\mathfrak{p}^\infty]^\circ. \tag{4.2}\]
+
+\textbf{Step 4.2.3 (Formal logarithms and Weierstrass rigidity).}
+For each \(i \in \{1, 2\}\), write \(\widetilde{\phi}_{i, \varpi}(z) = \varpi z + \sum_{j=1}^{L_i} c_{i, j} z^{q^j} \in \mathcal{O}_{\mathfrak{q}}[z]\) (setting \(c_{i, j} := 0\) for \(j > L_i\)), and define the formal Drinfeld logarithm \(\log_{\widetilde{\phi}_i}(z) = z + \sum_{k=1}^{\infty} \lambda_{i, k} z^{q^k} \in K[[z]]\) recursively from \(\log_{\widetilde{\phi}_i}(\widetilde{\phi}_{i, \varpi}(z)) = \varpi \log_{\widetilde{\phi}_i}(z)\):
+\[\lambda_{i, 0} = 1, \qquad \lambda_{i, k} = \frac{1}{\varpi - \varpi^{q^k}} \sum_{j=1}^{k} \lambda_{i, k - j} c_{i, j}^{q^{k - j}} \qquad (k \ge 1).\]
+Since \(\varpi \in R \setminus \mathbb{F}_q\), the denominators \(\varpi - \varpi^{q^k}\) are nonzero with \(\operatorname{ord}_{\mathfrak{q}}(\varpi - \varpi^{q^k}) = \operatorname{ord}_{\mathfrak{q}}(\varpi) = e_{\mathfrak{q}}\) for all \(k \ge 1\). Because \(c_{i, j} \in \mathcal{O}_{\mathfrak{q}}\), induction on \(k\) yields \(\operatorname{ord}_{\mathfrak{q}}(\lambda_{i, k}) \ge -k e_{\mathfrak{q}}\) for all \(k \ge 0\). For any \(z \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) with \(\operatorname{ord}_{\mathfrak{q}}(z) = \delta > 0\), we have \(\operatorname{ord}_{\mathfrak{q}}(\lambda_{i, k} z^{q^k}) \ge q^k \delta - k e_{\mathfrak{q}} \to +\infty\) as \(k \to \infty\), so \(\log_{\widetilde{\phi}_i}\) converges on the entire open unit disk \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\). Moreover, for any \(a \in R \setminus \{0\}\), the formal power series \(g(z) := a^{-1} \log_{\widetilde{\phi}_i}(\widetilde{\phi}_{i, a}(z)) = z + O(z^q)\) satisfies \(g(\widetilde{\phi}_{i, \varpi}(z)) = a^{-1} \log_{\widetilde{\phi}_i}(\widetilde{\phi}_{i, \varpi}(\widetilde{\phi}_{i, a}(z))) = \varpi g(z)\), so by uniqueness of the formal solution we obtain
+\[\log_{\widetilde{\phi}_i}\bigl(\widetilde{\phi}_{i, a}(z)\bigr) = a \cdot \log_{\widetilde{\phi}_i}(z) \qquad \text{in } K[[z]],\quad \text{for all } a \in R. \tag{4.3}\]
+
+We determine the exact zero set of \(\log_{\widetilde{\phi}_i}\) on \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\). Every \(z \in \widetilde{\phi}_i[\mathfrak{p}^\infty]^\circ\) satisfies \(\widetilde{\phi}_{i, \varpi^n}(z) = 0\) for some \(n \ge 1\), hence \(\varpi^n \log_{\widetilde{\phi}_i}(z) = 0\), so \(\log_{\widetilde{\phi}_i}(z) = 0\). Conversely, suppose \(z \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) satisfies \(\log_{\widetilde{\phi}_i}(z) = 0\). For any \(w \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) with \(\operatorname{ord}_{\mathfrak{q}}(w) = \delta > 0\), we have \(\operatorname{ord}_{\mathfrak{q}}(\widetilde{\phi}_{i, \varpi}(w)) \ge \min(\delta + e_{\mathfrak{q}}, q \delta)\), so iterating gives \(\operatorname{ord}_{\mathfrak{q}}(\widetilde{\phi}_{i, \varpi^n}(z)) \to +\infty\) as \(n \to \infty\). Once \(w := \widetilde{\phi}_{i, \varpi^n}(z)\) satisfies \(\operatorname{ord}_{\mathfrak{q}}(w) > \frac{e_{\mathfrak{q}}}{q - 1}\), every \(k \ge 1\) obeys \((q^k - 1)\operatorname{ord}_{\mathfrak{q}}(w) > \frac{q^k - 1}{q - 1} e_{\mathfrak{q}} \ge k e_{\mathfrak{q}}\), so \(\operatorname{ord}_{\mathfrak{q}}(\lambda_{i, k} w^{q^k}) > \operatorname{ord}_{\mathfrak{q}}(w)\) and hence \(\operatorname{ord}_{\mathfrak{q}}(\log_{\widetilde{\phi}_i}(w)) = \operatorname{ord}_{\mathfrak{q}}(w)\). Since \(\log_{\widetilde{\phi}_i}(w) = \varpi^n \log_{\widetilde{\phi}_i}(z) = 0\), we get \(w = 0\), i.e., \(z \in \widetilde{\phi}_i[\mathfrak{p}^\infty]^\circ\). Furthermore, \(\log_{\widetilde{\phi}_i}'(z) \equiv 1\), so all zeros of \(\log_{\widetilde{\phi}_i}\) are simple.
+
+Now define two additive (\(\mathbb{F}_p\)-linear) analytic functions on \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\):
+\[L_1(v) := \gamma_0 \cdot \log_{\widetilde{\phi}_1}\bigl(\psi^{-1}(v)\bigr) = v + \sum_{k=1}^{\infty} \mu_k v^{p^k}, \qquad L_2(v) := \log_{\widetilde{\phi}_2}(v) = v + \sum_{k=1}^{\infty} \lambda_{2, k} v^{q^k}.\]
+Both have coefficients in \(K\), converge on \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\), satisfy \(L_1'(v) = L_2'(v) \equiv 1\), and by (4.2) have the exact same infinite zero set \(Z_0 := \widetilde{\phi}_2[\mathfrak{p}^\infty]^\circ \subset \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) (all zeros simple). On every closed subdisk \(B(0, r)\) (\(0 < r < 1\)), the non-archimedean Weierstrass Preparation Theorem for the Tate algebra \(\mathbb{C}_{\mathfrak{q}}\langle v/r \rangle\) factors out the common monic polynomial of zeros in \(B(0, r)\), showing that the quotient \(u(v) := L_1(v) / L_2(v)\) is a zero-free analytic function on \(B(0, r)\). Hence \(u(v) = 1 + \sum_{m=1}^{\infty} c_m v^m \in K_{\mathfrak{q}}[[v]]\) converges on the entire open unit disk \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) and has no zeros in \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\).
+
+We claim that \(c_m \in \mathcal{O}_{K_{\mathfrak{q}}}\) for all \(m \ge 1\). Indeed, if \(\operatorname{ord}_{\mathfrak{q}}(c_{m_0}) < 0\) for some \(m_0 \ge 1\), then since \(\operatorname{ord}_{\mathfrak{q}}(c_m) + m \delta \to +\infty\) as \(m \to \infty\) for every \(\delta > 0\), the Newton polygon of \(u(v)\) (lower convex hull of \(\{(m, \operatorname{ord}_{\mathfrak{q}}(c_m))\}_{m \ge 0}\)) has a segment of strictly negative slope \(-\mu < 0\), producing a zero \(v_0 \in \mathbb{C}_{\mathfrak{q}}\) of \(u\) with \(\operatorname{ord}_{\mathfrak{q}}(v_0) = \mu > 0\), contradicting that \(u\) is zero-free on \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\).
+
+Next, for any \(z \in Z_0\) and any \(v \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\), additivity of \(L_1\) and \(L_2\) together with \(L_1(z) = L_2(z) = 0\) yields
+\[u(v + z) L_2(v) = u(v + z) L_2(v + z) = L_1(v + z) = L_1(v) = u(v) L_2(v).\]
+Since \(L_2\) vanishes only on the discrete set \(Z_0\), continuity gives \(u(v + z) = u(v)\) for all \(v \in \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\) and \(z \in Z_0\). Setting \(v = 0\) gives \(u(z) = u(0) = 1\) for every \(z \in Z_0\), so the power series \(w(v) := u(v) - 1 = \sum_{m=1}^{\infty} c_m v^m \in \mathcal{O}_{K_{\mathfrak{q}}}[[v]]\) vanishes on the infinite set \(Z_0 \subset \mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\). If \(w \not\equiv 0\), then because \(K_{\mathfrak{q}}\) is discretely valued, \(\nu := \min_{m \ge 1} \operatorname{ord}_{\mathfrak{q}}(c_m) \in \mathbb{Z}_{\ge 0}\) is attained, and dividing by a uniformizer to the \(\nu\)-th power yields a series in \(\mathcal{O}_{K_{\mathfrak{q}}}[[v]]\) whose reduction modulo \(\mathfrak{q}\) is nonzero of order \(M \ge 1\); by the Weierstrass Preparation Theorem in \(\mathcal{O}_{K_{\mathfrak{q}}}[[v]]\), \(w\) has at most \(M\) zeros in \(\mathfrak{m}_{\mathbb{C}_{\mathfrak{q}}}\), contradicting the infinitude of \(Z_0\). Therefore \(w \equiv 0\), i.e., \(L_1(v) = L_2(v)\), which rewrites in \(K[[u]]\) as
+\[\log_{\widetilde{\phi}_2}\bigl(\psi(u)\bigr) = \gamma_0 \cdot \log_{\widetilde{\phi}_1}(u).\]
+
+\textbf{Step 4.2.4 (Intertwining, twisted ranks, and descent back to \(C\)).}
+For every \(c \in R\), applying (4.3) gives
+\[\log_{\widetilde{\phi}_2}\bigl(\widetilde{\phi}_{2, c}(\psi(u))\bigr) = c \log_{\widetilde{\phi}_2}(\psi(u)) = c \gamma_0 \log_{\widetilde{\phi}_1}(u) = \gamma_0 \log_{\widetilde{\phi}_1}\bigl(\widetilde{\phi}_{1, c}(u)\bigr) = \log_{\widetilde{\phi}_2}\bigl(\psi(\widetilde{\phi}_{1, c}(u))\bigr).\]
+Because \(\log_{\widetilde{\phi}_2}(v) = v + O(v^q)\) is invertible in \(K[[v]]\), we obtain the formal power series identity
+\[\widetilde{\phi}_{2, c}\bigl(\psi(u)\bigr) = \psi\bigl(\widetilde{\phi}_{1, c}(u)\bigr) \qquad \text{in } K[[u]],\quad \text{for all } c \in R.\]
+Hence \(F_c(u, v) := P_0(\widetilde{\phi}_{2, c}(v)) - Q_0(\widetilde{\phi}_{1, c}(u)) \in K[u, v]\) satisfies \(F_c(u, \psi(u)) = P_0(\psi(\widetilde{\phi}_{1, c}(u))) - Q_0(\widetilde{\phi}_{1, c}(u)) = 0\) in \(K[[u]]\). Since \(\widetilde{C}\) is smooth and irreducible at \((0, 0)\) with formal completion \(\widehat{\mathcal{O}}_{\widetilde{C}, (0, 0)} \cong K[[u]]\) via \(v = \psi(u)\), the injection \(\mathcal{O}_{\widetilde{C}, (0, 0)} \hookrightarrow \widehat{\mathcal{O}}_{\widetilde{C}, (0, 0)}\) forces \(F_c|_{\widetilde{C}} \equiv 0\). Thus \((\widetilde{\phi}_{1, c}, \widetilde{\phi}_{2, c})(\widetilde{C}) \subset \widetilde{C}\), and finiteness gives \((\widetilde{\phi}_{1, c}, \widetilde{\phi}_{2, c})(\widetilde{C}) = \widetilde{C}\) for all \(c \in R \setminus \{0\}\).
+
+Comparing degrees on the curve \(\widetilde{C}\) via the finite projections \(\pi_1, \pi_2 : \widetilde{C} \twoheadrightarrow \mathbb{G}_a\) gives \(\deg(\widetilde{\phi}_{1, c}) = \deg((\widetilde{\phi}_{1, c}, \widetilde{\phi}_{2, c})|_{\widetilde{C}}) = \deg(\widetilde{\phi}_{2, c})\) for nonconstant \(c \in R\), which forces \(\tilde{r}_1 = \tilde{r}_2\), i.e., \(r_1 p^{e - e_1} = r_2 p^{e - e_2}\), proving (1).
+
+For any \(a \in A \setminus \{0\}\), set \(c := a^{p^e} \in R \setminus \{0\}\), so that \(a_1 = a^{p^{e - e_1}}\) and \(a_2 = a^{p^{e - e_2}}\). For every \((x, y) \in C(\overline{K})\), we have \((x^{p^{e_1}}, y^{p^{e_2}}) \in \widetilde{C}(\overline{K})\), and hence
+\[\widetilde{P}\bigl(\phi_{2, a^{p^{e - e_2}}}(y)\bigr) = P_0\bigl(\widetilde{\phi}_{2, c}(y^{p^{e_2}})\bigr) = Q_0\bigl(\widetilde{\phi}_{1, c}(x^{p^{e_1}})\bigr) = \widetilde{Q}\bigl(\phi_{1, a^{p^{e - e_1}}}(x)\bigr).\]
+Since \(C = \{ \widetilde{P}(y) = \widetilde{Q}(x) \}\) scheme-theoretically and \((\phi_{1, a^{p^{e - e_1}}}, \phi_{2, a^{p^{e - e_2}}})\) is finite, this proves (2).
+
+Finally, from (1) we have \(c_1 p^{e_1} = \frac{D}{r_1 \deg(t)} p^{e_1} = \frac{D}{r_2 \deg(t)} p^{e_2} = c_2 p^{e_2}\). Because this common integer \(m_0 := c_1 p^{e_1} = c_2 p^{e_2}\) is divisible by both \(p^{e_1}\) and \(p^{e_2}\), it is divisible by \(p^{\max(e_1, e_2)} = p^e\). Putting \(a_* := t^{m_0 / p^e} \in A \setminus \{0\}\), we have \(a_*^{p^{e - e_1}} = t^{c_1}\) and \(a_*^{p^{e - e_2}} = t^{c_2}\), so (2) applied to \(a = a_*\) gives \((S_1, S_2)(C) = C\), proving (3).
+\end{proof}
+
+\subsection{Proof of Theorem 4.1}
+
+\begin{proof}[Proof of Theorem 4.1]
+For each \(j \in \{1, \dots, g\} \setminus I\), consider the image \(H_j := (\pi_I, \operatorname{pr}_j)(H) \subset \mathbb{G}_a^{m+1}\), which is a smooth connected algebraic subgroup of codimension \(1\) in \(\mathbb{G}_a^{m+1}\) defined over \(K\). Because every \(1\)-dimensional smooth connected unipotent algebraic group over \(\overline{K}\) is isomorphic to \(\mathbb{G}_a\) \cite[Theorem 10.9]{Borel1991}, after a finite extension of \(K\) the quotient homomorphism \(\mathbb{G}_a^{m+1} \twoheadrightarrow \mathbb{G}_a^{m+1} / H_j \cong \mathbb{G}_a\) is given by a nonzero additive polynomial over \(K\), so \(H_j\) is cut out scheme-theoretically by a single additive equation
+\[P_j(x_j) = \sum_{i \in I} Q_{j, i}(x_i), \qquad P_j, Q_{j, i} \in K[\tau_p].\]
+Since \(\pi_I : H_j \twoheadrightarrow \mathbb{G}_a^m\) has finite kernel, \(P_j \neq 0\). Moreover, \(H \subset \bigcap_{j \notin I} \{ (x_1, \dots, x_g) \in G : P_j(x_j) = \sum_{i \in I} Q_{j, i}(x_i) \}\), and this intersection is an algebraic subgroup whose projection to \(\mathbb{G}_a^m\) has finite kernel \(\prod_{j \notin I} \ker(P_j)\); hence \(H\) is the reduced connected component of the identity of this intersection.
+
+Fix \(j \notin I\) and \(i \in I\) with \(Q_{j, i} \neq 0\), and let \(C_{j, i} := \{ (x, y) \in \mathbb{G}_a^2 : P_j(y) = Q_{j, i}(x) \}_{\mathrm{red}}^\circ\) be the reduced identity component (defined over a finite extension of \(K\)). As a \(1\)-dimensional smooth connected algebraic subgroup of \(\mathbb{G}_a^2\), the quotient \(\mathbb{G}_a^2 / C_{j, i} \cong \mathbb{G}_a\) cuts out \(C_{j, i}\) scheme-theoretically as the kernel of a single additive equation \(\widetilde{P}(y) = \widetilde{Q}(x)\) with \(\widetilde{P}, \widetilde{Q} \in K[\tau_p]\). Both \(\widetilde{P}\) and \(\widetilde{Q}\) are nonzero: if \(\widetilde{Q} = 0\), then \(C_{j, i} = \mathbb{G}_a \times \{0\}\), which lies in \(\{P_j(y) = Q_{j, i}(x)\}\) only if \(Q_{j, i} \equiv 0\), a contradiction; similarly, if \(\widetilde{P} = 0\), then \(C_{j, i} = \{0\} \times \mathbb{G}_a\), forcing \(P_j \equiv 0\), a contradiction.
+
+For any \(x \in \phi_i[\mathrm{tors}]\) and any \(y \in \overline{K}\) with \((x, y) \in C_{j, i}(\overline{K})\), we have \(P_j(y) = Q_{j, i}(x)\), so setting \(x_{i'} := 0\) for all \(i' \in I \setminus \{i\}\) defines a point \((x_I, y) \in H_j(\overline{K})\) with \(x_I \in \Phi_I[\mathrm{tors}]\). Since \(H_j = (\pi_I, \operatorname{pr}_j)(H)\), this lifts to a point \(P \in H(\overline{K})\) with \(\pi_I(P) = x_I \in \Phi_I[\mathrm{tors}]\) and \(\operatorname{pr}_j(P) = y\). By Lemma 4.2, \(P \in \Phi[\mathrm{tors}]\), so \(y \in \phi_j[\mathrm{tors}]\). Proposition 4.3 therefore gives \((S_i, S_j)(C_{j, i}) = C_{j, i}\), and in particular \(P_j(S_j(y)) = Q_{j, i}(S_i(x))\) for every \((x, y) \in C_{j, i}(\overline{K})\).
+
+Now let \(x = (x_1, \dots, x_g) \in H(\overline{K})\) be arbitrary and fix \(j \notin I\). For each \(i \in I\), if \(Q_{j, i} \neq 0\), choose \(y_{j, i} \in \overline{K}\) with \((x_i, y_{j, i}) \in C_{j, i}(\overline{K})\) (possible because \(\pi_1 : C_{j, i} \twoheadrightarrow \mathbb{G}_a\) is surjective), and if \(Q_{j, i} = 0\), set \(y_{j, i} := 0\). Then \(P_j(\sum_{i \in I} y_{j, i}) = \sum_{i \in I} Q_{j, i}(x_i) = P_j(x_j)\), so \(\omega_j := x_j - \sum_{i \in I} y_{j, i} \in \ker(P_j)\). Applying \(S\) and using \(P_j(S_j(y_{j, i})) = Q_{j, i}(S_i(x_i))\) yields
+\[P_j\bigl(S_j(x_j)\bigr) - \sum_{i \in I} Q_{j, i}\bigl(S_i(x_i)\bigr) = P_j\bigl(S_j(\omega_j)\bigr) \in P_j\bigl(S_j(\ker(P_j))\bigr).\]
+As \(x\) varies over the connected variety \(H\), the regular morphism \(x \mapsto P_j(S_j(x_j)) - \sum_{i \in I} Q_{j, i}(S_i(x_i))\) takes values in the finite set \(P_j(S_j(\ker(P_j)))\) and sends \(0\) to \(0\); hence it vanishes identically on \(H\). Because this holds for every \(j \notin I\), the connected \(m\)-dimensional algebraic subgroup \(S(H)\) is contained in \(\bigcap_{j \notin I} \{ P_j(x_j) = \sum_{i \in I} Q_{j, i}(x_i) \}\), whose reduced identity component is \(H\). Therefore \(S(H) = H\).
+\end{proof}
+
+\section{Part 3: Torsion Translate and Proofs of the Main Theorems}
+
+\subsection{Torsion Translate via Northcott Preperiodicity}
+
+\begin{stmt}{Theorem 5.1}{Torsion Translate}
+\textit{Let \(H \subset G_{\overline{K}}\) be a reduced connected \(S\)-stable algebraic subgroup and \(x_0 \in G(\overline{K})\). If \(X := x_0 + H\) contains a sequence \(\{P_n\}_{n \ge 1}\) in \(X(\overline{K})\) with \(\hat{h}_S(P_n) \to 0\), then \(x_0 \in \Phi[\mathrm{tors}] + H(\overline{K})\).}
+\end{stmt}
+
+\begin{proof}[Proof]
+If \(m := \dim H = g\), then \(H = G\) and the assertion is trivial. Assume \(m < g\). Enlarging \(K\) finitely, assume \(H\) is defined over \(K\), \(x_0 \in G(K)\), and there is an algebraic group quotient morphism \(\rho : G \twoheadrightarrow G / H \cong \mathbb{G}_a^{g - m}\) defined over \(K\) with \(\ker(\rho) = H\) (using that \(G / H\) is a smooth connected commutative unipotent group of exponent \(p\), hence isomorphic to \(\mathbb{G}_a^{g - m}\) over \(\overline{K}\)). Since \(S(H) = H\), \(S\) descends to a well-defined algebraic group endomorphism \(\widehat{S} : \mathbb{G}_a^{g - m} \to \mathbb{G}_a^{g - m}\) over \(K\) satisfying \(\widehat{S} \circ \rho = \rho \circ S\).
+
+Writing \(\rho = (F_1, \dots, F_{g-m})\) with additive polynomials \(F_\nu \in K[x_1, \dots, x_g]\) of total degree at most \(d_\rho \ge 1\), the standard Weil height inequality gives a constant \(C_\rho \ge 0\) such that for each coordinate \(h_{\mathrm{Weil}}(F_\nu(z)) \le d_\rho h_{\mathrm{Weil}}(z) + C_{\rho, \nu}\), and summing over \(\nu = 1, \dots, g - m\) yields \(h_{\mathrm{Weil}}(\rho(z)) \le (g - m) d_\rho h_{\mathrm{Weil}}(z) + C_\rho\) for all \(z \in G(\overline{K})\). Setting \(D_\rho := (g - m) d_\rho\), for every \(k \ge 0\) and every \(n \ge 1\), since \(\rho(P_n) = \rho(x_0)\), Lemma 2.1(3) yields
+\[\begin{aligned}
+h_{\mathrm{Weil}}\bigl(\widehat{S}^k(\rho(x_0))\bigr)
+&= h_{\mathrm{Weil}}\bigl(\rho(S^k(P_n))\bigr) \le D_\rho h_{\mathrm{Weil}}\bigl(S^k(P_n)\bigr) + C_\rho \\
+&\le D_\rho \hat{h}_S\bigl(S^k(P_n)\bigr) + D_\rho C_S + C_\rho = D_\rho q^{kD} \hat{h}_S(P_n) + D_\rho C_S + C_\rho.
+\end{aligned}\]
+Holding \(k \ge 0\) fixed and letting \(n \to \infty\) gives
+\[h_{\mathrm{Weil}}\bigl(\widehat{S}^k(\rho(x_0))\bigr) \le D_\rho C_S + C_\rho \qquad \text{for all } k \ge 0.\]
+Because \(\rho(x_0) \in \mathbb{G}_a^{g - m}(K)\) and \(\widehat{S}\) is defined over \(K\), the entire forward orbit \(\{ \widehat{S}^k(\rho(x_0)) : k \ge 0 \}\) lies in \(\mathbb{G}_a^{g - m}(K)\) and has bounded Weil height. Since \(K\) is a global function field (finite constant field), Northcott's theorem implies that this orbit is finite. Thus there exist integers \(a > b \ge 0\) such that \(\widehat{S}^a(\rho(x_0)) = \widehat{S}^b(\rho(x_0))\), i.e., \((S^a - S^b)(x_0) \in H(\overline{K})\).
+
+On \(G\), the \(i\)-th coordinate of \(S^a - S^b\) is \(\phi_{i, t^{c_i a} - t^{c_i b}}\). Because \(t\) is nonconstant and \(a > b \ge 0\), we have \(t^{c_i a} - t^{c_i b} \in A \setminus \{0\}\), so \(\ker(S^a - S^b) \subset \Phi[\mathrm{tors}]\) is finite. In particular, the endomorphism \((S^a - S^b)|_H : H \to H\) of the connected algebraic group \(H\) has finite kernel and is therefore surjective. Pick \(h \in H(\overline{K})\) such that \((S^a - S^b)(h) = (S^a - S^b)(x_0)\), and set \(\zeta := x_0 - h\). Then \((S^a - S^b)(\zeta) = 0\), so \(\zeta \in \Phi[\mathrm{tors}]\) and \(x_0 = \zeta + h \in \Phi[\mathrm{tors}] + H(\overline{K})\).
+\end{proof}
+
+\subsection{\texorpdfstring{Zariski Density of Torsion on \(S\)-Stable Subgroups}{Zariski Density of Torsion on S-Stable Subgroups}}
+
+To establish the converse direction \((3) \implies (1)\) of Theorem 1.1 and Proposition 1.3, we prove that every reduced connected \(S\)-stable algebraic subgroup is the Zariski closure of its \(\Phi\)-torsion points.
+
+\begin{stmt}{Proposition 5.2}{Density of Torsion in Connected \(S\)-Stable Subgroups}
+\textit{Let \(H \subset G_{\overline{K}}\) be a reduced connected \(S\)-stable algebraic subgroup. Then \(H(\overline{K}) \cap \Phi[\mathrm{tors}]\) is Zariski-dense in \(H\).}
+\end{stmt}
+
+\begin{proof}[Proof]
+If \(\dim H = 0\), then \(H = \{0\} \subset \Phi[\mathrm{tors}]\) and the claim is trivial. Assume \(\dim H \ge 1\), and let \(Z := \overline{H(\overline{K}) \cap \Phi[\mathrm{tors}]} \subset H\). Because \(H(\overline{K}) \cap \Phi[\mathrm{tors}]\) is a subgroup of \(H(\overline{K})\) preserved by \(S\), its Zariski closure \(Z\) is a reduced closed algebraic subgroup of \(H\) whose reduced connected identity component \(Z^\circ\) satisfies \(S(Z^\circ) = Z^\circ\).
+
+Suppose for contradiction that \(Z \subsetneq H\), so the quotient \(W_{\mathrm{quot}} := H / Z^\circ\) is a smooth connected algebraic group of dimension \(r_W := \dim H - \dim Z^\circ \ge 1\). Enlarging \(K\) finitely, assume \(H, Z^\circ, W_{\mathrm{quot}}\), and the quotient map \(\rho : H \twoheadrightarrow W_{\mathrm{quot}}\) are defined over \(K\), and let \(\widehat{S} : W_{\mathrm{quot}} \to W_{\mathrm{quot}}\) be the induced endomorphism. For every \(n \ge 1\), \(S^n|_H : H \to H\) is a separable surjection (its differential at \(0\) is the restriction of the invertible diagonal map \(\operatorname{diag}(t^{c_1 n}, \dots, t^{c_g n})\) to \(T_0 H\), since \(t \neq 0\)), and \(S^n|_{Z^\circ} : Z^\circ \to Z^\circ\) is likewise surjective. The Snake Lemma applied to \(0 \to Z^\circ \to H \to W_{\mathrm{quot}} \to 0\) yields a surjection \(\ker(S^n|_H) \twoheadrightarrow \ker(\widehat{S}^n)\). Since \(\ker(S^n|_H) \subset H(\overline{K}) \cap \Phi[\mathrm{tors}] \subset Z\), we obtain
+\[\ker(\widehat{S}^n) \subset Z / Z^\circ \qquad \text{for all } n \ge 1.\]
+Because \(\widehat{S}\) is also separable (its differential on \(T_0 W_{\mathrm{quot}} = T_0 H / T_0 Z^\circ\) is invertible), we have \(\deg(\widehat{S})^n = \#\ker(\widehat{S}^n) \le \#(Z / Z^\circ)\) for all \(n \ge 1\), which forces \(\deg(\widehat{S}) = 1\). Hence \(\widehat{S} : W_{\mathrm{quot}} \xrightarrow{\;\sim\;} W_{\mathrm{quot}}\) is an algebraic group automorphism over \(K\).
+
+Pick a point \(x_0 \in H(K) \setminus Z(K)\) (enlarging \(K\) finitely if needed) and set \(v_0 := \rho(x_0) \in W_{\mathrm{quot}}(K)\). For each \(n \ge 1\), because \(S^n|_H : H \twoheadrightarrow H\) is surjective, pick \(x_n \in H(\overline{K})\) with \(S^n(x_n) = x_0\). Then \(\hat{h}_S(x_n) = q^{-nD} \hat{h}_S(x_0) \le \hat{h}_S(x_0)\), so by Lemma 2.1(3), \(h_{\mathrm{Weil}}(x_n) \le \hat{h}_S(x_0) + C_S\) is uniformly bounded for all \(n \ge 1\). Choosing an isomorphism \(W_{\mathrm{quot}} \cong \mathbb{G}_a^{r_W}\) over \(K\) (enlarging \(K\) finitely), the polynomial morphism \(\rho : H \to W_{\mathrm{quot}}\) of coordinatewise total degree at most \(d_\rho\) satisfies \(h_{\mathrm{Weil}}(\widehat{S}^{-n}(v_0)) = h_{\mathrm{Weil}}(\rho(x_n)) \le r_W d_\rho (\hat{h}_S(x_0) + C_S) + C_\rho\) for all \(n \ge 1\). Because \(\widehat{S}^{-1}\) is defined over \(K\), every \(\widehat{S}^{-n}(v_0)\) lies in \(W_{\mathrm{quot}}(K)\), so Northcott's theorem yields \(a > b \ge 0\) with \(\widehat{S}^{-a}(v_0) = \widehat{S}^{-b}(v_0)\), i.e., \(\widehat{S}^{a - b}(v_0) = v_0\). Putting \(N_0 := a - b \ge 1\), we get \((S^{N_0} - \mathrm{id})(x_0) \in Z^\circ(\overline{K})\). Since \((S^{N_0} - \mathrm{id})|_{Z^\circ} : Z^\circ \to Z^\circ\) has finite kernel (contained in \(\ker(S^{N_0} - \mathrm{id}) \subset \Phi[\mathrm{tors}]\)), it is surjective, so there exists \(z \in Z^\circ(\overline{K})\) with \((S^{N_0} - \mathrm{id})(x_0 - z) = 0\). Hence \(x_0 - z \in H(\overline{K}) \cap \Phi[\mathrm{tors}] \subset Z\), and therefore \(x_0 \in Z\), contradicting \(x_0 \notin Z(K)\). Thus \(Z = H\).
+\end{proof}
+
+\subsection{Completion of the Proofs of Theorem 1.1, Proposition 1.3, and Theorem 1.2}
+
+\begin{proof}[Proof of Theorem 1.1]
+If \(\dim X = 0\), then \(X = \{P\}\) is a point, and \((1) \iff (2) \iff (3)\) reduces to \(\hat{h}_S(P) = 0 \iff P \in \Phi[\mathrm{tors}]\), taking \(H = \{0\}\). Assume \(\dim X = m \ge 1\). The equivalence \((1) \iff (2)\) is Lemma 2.3.
+
+For \((1) \implies (3)\), Lemma 2.3 gives a generic sequence \(\{P_n\}\) in \(X(\overline{K})\) with \(\hat{h}_S(P_n) \to 0\). Theorem 3.1 gives \(X = x_0 + H\) for a connected smooth algebraic subgroup \(H \subset G_{\overline{K}}\) of dimension \(m\). As in Step 3.1 (for \(N = 2\)), the surjective difference map \(\alpha_2 : X^2 \twoheadrightarrow H\) sends a generic small sequence in \(X^2(\overline{K})\) to a generic sequence \(\{Q_k\}\) in \(H(\overline{K})\) with \(\hat{h}_S(Q_k) \to 0\). Theorem 4.1 then implies \(S(H) = H\), and Theorem 5.1 implies \(x_0 = \zeta + h\) with \(\zeta \in \Phi[\mathrm{tors}]\) and \(h \in H(\overline{K})\), so \(X = \zeta + H\).
+
+For \((3) \implies (1)\), if \(X = \zeta + H\) with \(\zeta \in \Phi[\mathrm{tors}]\) and \(S(H) = H\), then by Proposition 5.2 the set \(\zeta + (H(\overline{K}) \cap \Phi[\mathrm{tors}]) \subset X(\overline{K}) \cap \Phi[\mathrm{tors}]\) is Zariski-dense in \(X\). Since \(\overline{K}\) is countable, enumerating it gives a Zariski-dense sequence in \(X(\overline{K})\) on which \(\hat{h}_S\) vanishes identically.
+\end{proof}
+
+\begin{proof}[Proof of Proposition 1.3]
+(1) If \(H \subset G_{\overline{K}}\) is a reduced connected \(S\)-stable algebraic subgroup, then Proposition 5.2 implies that \(H(\overline{K}) \cap \Phi[\mathrm{tors}]\) is Zariski-dense in \(H\). Conversely, if \(H(\overline{K}) \cap \Phi[\mathrm{tors}]\) is Zariski-dense in \(H\), then Theorem 1.1 gives \(H = \zeta + H'\) for a torsion point \(\zeta \in \Phi[\mathrm{tors}]\) and a reduced connected \(S\)-stable algebraic subgroup \(H' \subset G_{\overline{K}}\); because \(0 \in H\), we have \(-\zeta \in H'\) and hence \(H = \zeta + H' = H'\) is \(S\)-stable. Since \(\Phi[\mathrm{tors}]\) depends only on \(\Phi\) and not on \(t \in A \setminus \mathbb{F}_q\), \(S\)-stability is independent of \(t\).
+
+(2) Let \(H \subset G_{\overline{K}}\) be a connected \(S\)-stable algebraic subgroup. By Proposition 5.2, \(H\) has Zariski-dense \(\Phi\)-torsion, so the proof of Theorem 4.1 applies to \(H\). For each \(j \notin I\) and \(i \in I\) with \(Q_{j, i} \neq 0\), Proposition 4.3(1)--(2) gives \(r_i p^{e - e_1} = r_j p^{e - e_2}\) (hence \(r_i / r_j \in p^{\mathbb{Z}}\), so \(i\) and \(j\) belong to the same equivalence class \(\mathcal{I}_\alpha\)) and stability of \(C_{j, i}\) under \((\phi_{i, a^{p^{e - e_1}}}, \phi_{j, a^{p^{e - e_2}}})\) for every \(a \in A \setminus \{0\}\). In particular, for every \(j \in \mathcal{I}_\alpha \setminus I\), the defining equation \(P_j(x_j) = \sum_{i \in I} Q_{j, i}(x_i)\) involves only coordinates \(i \in I \cap \mathcal{I}_\alpha\). Consequently, \(\bigcap_{j \notin I} \{ P_j(x_j) = \sum_{i \in I} Q_{j, i}(x_i) \}\) decomposes as a direct product over the rank equivalence classes \(\mathcal{I}_\alpha\), and therefore its reduced identity component \(H\) splits as \(H = \prod_\alpha H_\alpha\) with \(H_\alpha \subset \prod_{i \in \mathcal{I}_\alpha} \mathbb{G}_a\).
+
+(3) Suppose \(r_1 = \dots = r_g\). Then \(c_1 = \dots = c_g = 1\) and \(S = \Phi_t\). If \(H\) is a connected algebraic \(\Phi\)-submodule, then immediately \(S(H) = \Phi_t(H) = H\). Conversely, if \(S(H) = H\), then for every defining curve \(C_{j, i}\) with \(Q_{j, i} \neq 0\), Proposition 4.3(1) gives \(r_i p^{e - e_1} = r_j p^{e - e_2}\), which since \(r_i = r_j\) forces \(e_1 = e_2 = e\). Proposition 4.3(2) then yields \((\phi_{i, a}, \phi_{j, a})(C_{j, i}) = C_{j, i}\) for every \(a \in A \setminus \{0\}\). Repeating the connectedness argument at the end of Section 4.3 with \(\Phi_a\) in place of \(S\) yields \(\Phi_a(H) = H\) for every \(a \in A \setminus \{0\}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.2]
+Let \(W := \overline{X(\overline{K}) \cap \Phi[\mathrm{tors}]} \subset X\) and decompose \(W = W_1 \cup \dots \cup W_s\) into its finitely many irreducible components. Each \(W_j\) contains a Zariski-dense set of torsion points (points of height \(0\)), so by Theorem 1.1 each \(W_j = \zeta_j + H_j\) is a torsion translate of a connected \(S\)-stable algebraic subgroup \(H_j \subset G_{\overline{K}}\). This proves (1).
+
+For (2), let \(\zeta + H \subset X\) be any torsion translate of a connected \(S\)-stable subgroup. By Proposition 5.2, \(\zeta + H\) is the Zariski closure of \((\zeta + H)(\overline{K}) \cap \Phi[\mathrm{tors}] \subset X(\overline{K}) \cap \Phi[\mathrm{tors}]\), so \(\zeta + H \subset W = \bigcup_{j=1}^s (\zeta_j + H_j)\). Conversely, each \(\zeta_j + H_j \subset X\) is such a translate; hence \(X^*_{\mathrm{st}} = W = \bigcup_{j=1}^s (\zeta_j + H_j)\) is Zariski-closed in \(X\), and \(X^\circ_{\mathrm{st}} = \bigcup_{\dim H_j \ge 1} (\zeta_j + H_j)\) is also Zariski-closed in \(X\), with \((X \setminus X^\circ_{\mathrm{st}})(\overline{K}) \cap \Phi[\mathrm{tors}] = \bigcup_{\dim H_j = 0} \{\zeta_j\}\) finite.
+
+If \(X^*_{\mathrm{st}} = X\), then \((X \setminus X^*_{\mathrm{st}})(\overline{K}) = \emptyset\) and the height gap holds trivially with \(\inf \emptyset = +\infty\) (choosing any \(\varepsilon > 0\)). Otherwise, suppose for contradiction that \(\inf_{P \in (X \setminus X^*_{\mathrm{st}})(\overline{K})} \hat{h}_S(P) = 0\). Since \(X^*_{\mathrm{st}}\) contains all torsion points of \(X\), we can pick a sequence \(P_n \in (X \setminus X^*_{\mathrm{st}})(\overline{K})\) with strictly decreasing heights \(\hat{h}_S(P_n) > 0\) tending to \(0\); in particular, the points \(P_n\) are pairwise distinct. By Noetherianity of the Zariski topology on \(X\), there exists a minimal closed subset \(Y \subset X\) containing infinitely many terms of \(\{P_n\}\). Minimality forces \(Y\) to be irreducible, \(\dim Y \ge 1\), and the subsequence \(\{P_{n_k}\}\) lying in \(Y\) to be Zariski-dense in \(Y\) with \(\hat{h}_S(P_{n_k}) \to 0\). By Theorem 1.1, \(Y = \zeta + H\) for a torsion point \(\zeta \in \Phi[\mathrm{tors}]\) and a reduced connected \(S\)-stable algebraic subgroup \(H\) with \(\dim H = \dim Y \ge 1\), whence \(Y \subset X^\circ_{\mathrm{st}} \subset X^*_{\mathrm{st}}\), contradicting \(P_{n_k} \notin X^*_{\mathrm{st}}\). Thus \(\varepsilon := \inf_{P \in (X \setminus X^*_{\mathrm{st}})(\overline{K})} \hat{h}_S(P) > 0\), and every point \(P \in (X \setminus X^\circ_{\mathrm{st}})(\overline{K})\) with \(\hat{h}_S(P) < \varepsilon\) must lie in \(X^*_{\mathrm{st}} \setminus X^\circ_{\mathrm{st}}\), which is the finite set of isolated torsion points of \(X \setminus X^\circ_{\mathrm{st}}\).
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{Ghioca--Nguyen--Ye 2018}
+
+\bibitem[Borel 1991]{Borel1991} A. Borel, \emph{Linear Algebraic Groups}, 2nd ed., Graduate Texts in Mathematics \textbf{126}, Springer, New York, 1991.
+
+\bibitem[Bosser 2000]{Bosser2000} V. Bosser, \emph{Transcendance et approximation diophantienne sur les modules de Drinfeld}, Th\`ese de doctorat, Universit\'e Paris 6, 2000.
+
+\bibitem[Bosser 2002]{Bosser2002} V. Bosser, \emph{Hauteurs normalis\'ees des sous-vari\'et\'es de produits de modules de Drinfeld}, Compositio Math. \textbf{133} (2002), no. 3, 323--353.
+
+\bibitem[Chambert-Loir 2006]{ChambertLoir2006} A. Chambert-Loir, \emph{Mesures et \'equidistribution sur les espaces de Berkovich}, J. Reine Angew. Math. \textbf{595} (2006), 215--235.
+
+\bibitem[Demangos 2016]{Demangos2016} L. Demangos, \emph{Some examples toward a Manin--Mumford conjecture for abelian uniformizable \(T\)-modules}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{25} (2016), no. 1, 171--190.
+
+\bibitem[Denis 1992a]{Denis1992a} L. Denis, \emph{Hauteurs canoniques et modules de Drinfeld}, Math. Ann. \textbf{294} (1992), no. 2, 213--224.
+
+\bibitem[Denis 1992b]{Denis1992b} L. Denis, \emph{G\'eom\'etrie diophantienne sur les modules de Drinfeld}, in \emph{The Arithmetic of Function Fields} (D. Goss, D. R. Hayes, and M. Rosen, eds.), Walter de Gruyter, Berlin, 1992, pp.~285--302.
+
+\bibitem[Drinfeld 1974]{Drinfeld1974} V. G. Drinfeld, \emph{Elliptic modules}, Mat. Sb. (N.S.) \textbf{94(136)} (1974), 594--627; English transl. in Math. USSR Sb. \textbf{23} (1974), 561--592.
+
+\bibitem[Faber 2009]{Faber2009} X. W. C. Faber, \emph{Equidistribution of dynamically small subvarieties over the function field of a curve}, Acta Arith. \textbf{137} (2009), no. 4, 345--389.
+
+\bibitem[Ghioca 2006]{Ghioca2006} D. Ghioca, \emph{Equidistribution for torsion points of a Drinfeld module}, Math. Ann. \textbf{336} (2006), no. 4, 841--865.
+
+\bibitem[Ghioca 2009]{Ghioca2009} D. Ghioca, \emph{Points of small height on varieties defined over a function field}, Canad. Math. Bull. \textbf{52} (2009), no. 2, 237--244.
+
+\bibitem[Ghioca--Nguyen--Ye 2018]{GhiocaNguyenYe2018} D. Ghioca, K. D. Nguyen, and H. Ye, \emph{The Dynamical Manin--Mumford Conjecture and the Dynamical Bogomolov Conjecture for endomorphisms of \((\mathbb{P}^1)^n\)}, Compositio Math. \textbf{154} (2018), no. 7, 1441--1472.
+
+\bibitem[Ghioca--Nguyen--Ye 2019]{GhiocaNguyenYe2019} D. Ghioca, K. D. Nguyen, and H. Ye, \emph{The Dynamical Manin--Mumford Conjecture and the Dynamical Bogomolov Conjecture for split rational maps}, J. Eur. Math. Soc. \textbf{21} (2019), no. 5, 1571--1594.
+
+\bibitem[Ghioca--Tucker 2010]{GhiocaTucker2010} D. Ghioca and T. J. Tucker, \emph{Proof of a dynamical Bogomolov conjecture for lines under polynomial actions}, Proc. Amer. Math. Soc. \textbf{138} (2010), no. 3, 937--942.
+
+\bibitem[Goss 1996]{Goss1996} D. Goss, \emph{Basic Structures of Function Field Arithmetic}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{35}, Springer, Berlin, 1996.
+
+\bibitem[Gubler 1998]{Gubler1998} W. Gubler, \emph{Local heights of subvarieties over non-archimedean fields}, J. Reine Angew. Math. \textbf{498} (1998), 61--113.
+
+\bibitem[Gubler 2007]{Gubler2007} W. Gubler, \emph{The Bogomolov conjecture for totally degenerate abelian varieties}, Invent. Math. \textbf{169} (2007), no. 2, 377--400.
+
+\bibitem[Gubler 2008]{Gubler2008} W. Gubler, \emph{Equidistribution over function fields}, Manuscripta Math. \textbf{127} (2008), no. 4, 485--510.
+
+\bibitem[Lazarsfeld 2004]{Lazarsfeld2004} R. Lazarsfeld, \emph{Positivity in Algebraic Geometry I}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{48}, Springer, Berlin, 2004.
+
+\bibitem[Scanlon 2002]{Scanlon2002} T. Scanlon, \emph{Diophantine geometry of the torsion of a Drinfeld module}, J. Number Theory \textbf{97} (2002), no. 1, 10--25.
+
+\bibitem[Serre 1992]{Serre1992} J.-P. Serre, \emph{Lie Algebras and Lie Groups}, 2nd ed., Lecture Notes in Mathematics \textbf{1500}, Springer, Berlin, 1992.
+
+\bibitem[Ullmo 1998]{Ullmo1998} E. Ullmo, \emph{Positivit\'e et discr\'etion des points alg\'ebriques des courbes}, Ann. of Math. (2) \textbf{147} (1998), no. 1, 167--179.
+
+\bibitem[Yuan 2008]{Yuan2008} X. Yuan, \emph{Big line bundles over arithmetic varieties}, Invent. Math. \textbf{173} (2008), no. 3, 603--649.
+
+\bibitem[Zhang 1995]{Zhang1995} S. Zhang, \emph{Small points and adelic metrics}, J. Algebraic Geom. \textbf{4} (1995), no. 2, 281--300.
+
+\bibitem[Zhang 1998]{Zhang1998} S. Zhang, \emph{Equidistribution of small points on abelian varieties}, Ann. of Math. (2) \textbf{147} (1998), no. 1, 159--165.
+
+\end{thebibliography}
+
+\end{document}
