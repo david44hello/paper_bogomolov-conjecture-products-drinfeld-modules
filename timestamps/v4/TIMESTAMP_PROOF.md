@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-29 19:49:10 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `b2d487ef34eb5de6cc9372401f1c8622b46316ba5a8dc411a265c433f59662f0`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-29 19:49:04 UTC** (signed by DigiCert, serial `0x24DBB83602E50F79871DEA4AC296F5C7`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-29 19:49 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #982210 at 2026-12-29 20:41:32 UTC** (block hash `000000000000000000019ef5be4fd83e4d6fce1667a51a316ffcef8057e4aa9a`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `b2d487ef34eb5de6cc9372401f1c8622b46316ba5a8dc411a265c433f59662f0`) at **`2026-12-29 19:49:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `bogomolov_drinfeld_products_v4.pdf.tsr` certifies `bogomolov_drinfeld_products_v4.pdf` (SHA-256 `7f08f820a2212fecec8254c65dc2624149ec759c907ef90a7cd3229bc4edd629`) at **`2026-12-29 19:49:04 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b2d487ef34eb5de6cc9372401f1c8622b46316ba5a8dc411a265c433f59662f0`) — **Pending Bitcoin confirmation — submitted 2026-12-29 19:49 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `bogomolov_drinfeld_products_v4.pdf.ots` certifies `bogomolov_drinfeld_products_v4.pdf` (SHA-256 `7f08f820a2212fecec8254c65dc2624149ec759c907ef90a7cd3229bc4edd629`) — **Pending Bitcoin confirmation — submitted 2026-12-29 19:49 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b2d487ef34eb5de6cc9372401f1c8622b46316ba5a8dc411a265c433f59662f0`) — **Confirmed in Bitcoin block #982210 at `2026-12-29 20:41:32 UTC`** (block `000000000000000000019ef5be4fd83e4d6fce1667a51a316ffcef8057e4aa9a`).
+- **OpenTimestamps (`.ots`):** `bogomolov_drinfeld_products_v4.pdf.ots` certifies `bogomolov_drinfeld_products_v4.pdf` (SHA-256 `7f08f820a2212fecec8254c65dc2624149ec759c907ef90a7cd3229bc4edd629`) — **Confirmed in Bitcoin block #982210 at `2026-12-29 20:41:32 UTC`** (block `000000000000000000019ef5be4fd83e4d6fce1667a51a316ffcef8057e4aa9a`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25766982
