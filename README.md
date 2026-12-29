@@ -1,14 +1,11 @@
 # A Bogomolov Theorem for Products of Drinfeld Modules of Arbitrary Ranks
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Version:** v3
-**Permanent record:** https://mathpreprints.org/TVDIF.BNZUX
-**Zenodo DOI (v3):** https://doi.org/10.5281/zenodo.25453247
-**Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25361584
-**Hexagon preprint:** https://hexagonmath.org/2612.03663
-**Timestamp proofs:** https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/main/timestamps
-
-[Read the v3 paper](paper/bogomolov_drinfeld_products_v3.pdf) · [v3 LaTeX source](paper/bogomolov_drinfeld_products_v3.tex)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v4` (2026-12-29)  
+**Permanent record:** https://mathpreprints.org/TVDIF.BNZUX  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25766982  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25361584  
+**Hexagon Math:** https://hexagonmath.org/2612.03663
 
 ## Abstract
 
@@ -18,17 +15,30 @@ Let A be the ring of functions on a smooth projective geometrically integral cur
 
 Lean 4 source: https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). 12 of 22 checked statements are proved unconditionally (Lemma 2.1(1) for the polynomial maps and supporting algebraic steps), and 10 (Theorem 5.1, Proposition 5.2, the forward implication of Theorem 1.1, and Theorem 1.2) are proved conditionally as abstract deductions from explicit hypotheses (Northcott's theorem, Zariski-topology, Noetherianity, and countability facts, facts about heights and algebraic groups, the paper's Siu-derived domination estimate from Section 4.1, Theorems 3.1 and 4.1, Theorem 1.1, and torsion density) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms); their geometric specialization is not formalized. Theorems 1.1, 1.2, 3.1, and 4.1 themselves are not formalized in Lean as stated.
 
+Theorem numbers as in version 4 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_bogomolov-conjecture-products-drinfeld-modules/
+
+## Contents
+
+- `paper/bogomolov_drinfeld_products_v4.pdf`: the paper (v4, 24 pages).
+- `paper/bogomolov_drinfeld_products_v4.tex`: its LaTeX source.
+- `lean/` and `comparator/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
+
 ## License
 
-- **Manuscript and LaTeX source (`paper/`):** All rights reserved.
-- **Lean 4 formalization (`lean/`):** Licensed under the Apache License, Version 2.0 (see `LICENSE`).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 02:21:24 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981263** (`2026-12-23 02:36:44 UTC`)
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/blob/main/timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](https://github.com/david44hello/paper_bogomolov-conjecture-products-drinfeld-modules/blob/main/timestamps/v3/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 02:21:24 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981263** (`2026-12-23 02:36:44 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
